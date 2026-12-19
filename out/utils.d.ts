@@ -15,7 +15,7 @@
  *
  * Based on Bot API v10.5 (22.11.2026)
  *
- * Generated at 22.11.2026, 17:29:50 using [types](https://github.com/gramiojs/types) and [schema](https://github.com/gramiojs/schema-parser) generators
+ * Generated at 19.12.2026, 15:46:34 using [types](https://github.com/gramiojs/types) and [schema](https://github.com/gramiojs/schema-parser) generators
  */
 
 import type { APIMethods } from "./methods"

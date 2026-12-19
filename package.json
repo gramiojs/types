@@ -33,6 +33,7 @@
 		}
 	},
 	"scripts": {
+		"test:types": "tsc -p tsconfig.contracts.json",
 		"dirty-fix": "bun scripts/dirty-fix.ts",
 		"cicd": "bun scripts/cicd.ts",
 		"cicd:force": "bun scripts/cicd.ts --force",
@@ -43,8 +44,9 @@
 		"lint:fix": "bun lint --apply"
 	},
 	"devDependencies": {
+		"typescript": "^5.9.3",
 		"@biomejs/biome": "1.5.3",
-		"@gramio/schema-parser": "^1.2.0",
+		"@gramio/schema-parser": "^1.2.1",
 		"@types/node": "^20.11.10",
 		"prettier": "^3.2.4"
 	},

@@ -10,7 +10,7 @@
  *
  * Based on Bot API v10.5 (22.11.2026)
  *
- * Generated at 22.11.2026, 17:29:50 using [types](https://github.com/gramiojs/types) and [schema](https://github.com/gramiojs/schema-parser) generators
+ * Generated at 19.12.2026, 15:46:34 using [types](https://github.com/gramiojs/types) and [schema](https://github.com/gramiojs/schema-parser) generators
  */
 
 import type { APIMethods } from "./methods"
@@ -29,11 +29,11 @@ export interface GetUpdatesParams {
      */
     limit?: number
     /**
-     * Timeout in seconds for long polling. Defaults to 0, i.e. usual short polling. Should be positive, short polling should be used for testing purposes only.
+     * Timeout in seconds for long polling. Defaults to 0, i.e. usual short polling. Should be positive; short polling should be used for testing purposes only.
      */
     timeout?: number
     /**
-     * A JSON-serialized list of the update types you want your bot to receive. For example, specify `["message", "edited_channel_post", "callback_query"]` to only receive updates of these types. See [Update](https://core.telegram.org/bots/api#update) for a complete list of available update types. Specify an empty list to receive all update types except *chat\_member*, *message\_reaction*, and *message\_reaction\_count* (default). If not specified, the previous setting will be used.  
+     * A JSON-serialized list of the update types you want your bot to receive. For example, specify `["message", "edited_channel_post", "callback_query"]` to only receive updates of these types. See [Update](https://core.telegram.org/bots/api#update) for a complete list of available update types. Specify an empty list to receive all update types except *chat\_member*, *message\_reaction*, and *message\_reaction\_count* (default). If not specified, the previous setting will be used.
      *
      * Please note that this parameter doesn't affect updates created before the call to getUpdates, so unwanted updates may be received for a short period of time.
      */
@@ -61,8 +61,8 @@ export interface SetWebhookParams {
      */
     max_connections?: number
     /**
-     * A JSON-serialized list of the update types you want your bot to receive. For example, specify `["message", "edited_channel_post", "callback_query"]` to only receive updates of these types. See [Update](https://core.telegram.org/bots/api#update) for a complete list of available update types. Specify an empty list to receive all update types except *chat\_member*, *message\_reaction*, and *message\_reaction\_count* (default). If not specified, the previous setting will be used.  
-     * Please note that this parameter doesn't affect updates created before the call to the setWebhook, so unwanted updates may be received for a short period of time.
+     * A JSON-serialized list of the update types you want your bot to receive. For example, specify `["message", "edited_channel_post", "callback_query"]` to only receive updates of these types. See [Update](https://core.telegram.org/bots/api#update) for a complete list of available update types. Specify an empty list to receive all update types except *chat\_member*, *message\_reaction*, and *message\_reaction\_count* (default). If not specified, the previous setting will be used.
+     * Please note that this parameter doesn't affect updates created before the call to setWebhook, so unwanted updates may be received for a short period of time.
      */
     allowed_updates?: Exclude<keyof Objects.TelegramUpdate, "update_id">[]
     /**
@@ -478,15 +478,15 @@ export interface SendLivePhotoParams {
      */
     live_photo: Objects.TelegramInputFile | string
     /**
-     * The static photo to send. Pass a file\_id as String to send a photo that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files). Sending live photos by a URL is currently unsupported.
+     * The static photo to send. Pass a file\_id as String to send a photo that exists on the Telegram servers (recommended) or upload a new photo using multipart/form-data. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files). Sending live photos by a URL is currently unsupported.
      */
     photo: Objects.TelegramInputFile | string
     /**
-     * Video caption (may also be used when resending videos by *file\_id*), 0-1024 characters after entities parsing
+     * Live photo caption (may also be used when resending live photos by *file\_id*), 0-1024 characters after entities parsing
      */
     caption?: string | { toString(): string }
     /**
-     * Mode for parsing entities in the video caption. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details.
+     * Mode for parsing entities in the live photo caption. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details.
      */
     parse_mode?: "HTML" | "MarkdownV2" | "Markdown"
     /**
@@ -498,7 +498,7 @@ export interface SendLivePhotoParams {
      */
     show_caption_above_media?: boolean
     /**
-     * Pass *True* if the video needs to be covered with a spoiler animation
+     * Pass *True* if the live photo needs to be covered with a spoiler animation
      */
     has_spoiler?: boolean
     /**
@@ -592,7 +592,7 @@ export interface SendAudioParams {
      */
     title?: string
     /**
-     * Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file\_attach\_name>” if the thumbnail was uploaded using multipart/form-data under <file\_attach\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)
+     * Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file\_attach\_name>” if the thumbnail was uploaded using multipart/form-data under <file\_attach\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)
      */
     thumbnail?: Objects.TelegramInputFile | string
     /**
@@ -662,7 +662,7 @@ export interface SendDocumentParams {
      */
     document: Objects.TelegramInputFile | string
     /**
-     * Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file\_attach\_name>” if the thumbnail was uploaded using multipart/form-data under <file\_attach\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)
+     * Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file\_attach\_name>” if the thumbnail was uploaded using multipart/form-data under <file\_attach\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)
      */
     thumbnail?: Objects.TelegramInputFile | string
     /**
@@ -760,7 +760,7 @@ export interface SendVideoParams {
      */
     height?: number
     /**
-     * Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file\_attach\_name>” if the thumbnail was uploaded using multipart/form-data under <file\_attach\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)
+     * Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file\_attach\_name>” if the thumbnail was uploaded using multipart/form-data under <file\_attach\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)
      */
     thumbnail?: Objects.TelegramInputFile | string
     /**
@@ -874,11 +874,11 @@ export interface SendAnimationParams {
      */
     height?: number
     /**
-     * Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file\_attach\_name>” if the thumbnail was uploaded using multipart/form-data under <file\_attach\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)
+     * Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file\_attach\_name>” if the thumbnail was uploaded using multipart/form-data under <file\_attach\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)
      */
     thumbnail?: Objects.TelegramInputFile | string
     /**
-     * Animation caption (may also be used when resending animation by *file\_id*), 0-1024 characters after entities parsing
+     * Animation caption (may also be used when resending animations by *file\_id*), 0-1024 characters after entities parsing
      */
     caption?: string | { toString(): string }
     /**
@@ -1054,7 +1054,7 @@ export interface SendVideoNoteParams {
      */
     length?: number
     /**
-     * Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file\_attach\_name>” if the thumbnail was uploaded using multipart/form-data under <file\_attach\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)
+     * Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file\_attach\_name>” if the thumbnail was uploaded using multipart/form-data under <file\_attach\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)
      */
     thumbnail?: Objects.TelegramInputFile | string
     /**
@@ -1284,7 +1284,7 @@ export interface SendPaidMediaParams {
      */
     media: Objects.TelegramInputPaidMedia[]
     /**
-     * Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user, use it for your internal processes.
+     * Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user; use it for your internal processes.
      */
     payload?: string
     /**
@@ -1694,7 +1694,7 @@ export interface SendPollParams {
      */
     allows_multiple_answers?: boolean
     /**
-     * Pass *True* if the poll allows to change chosen answer options, defaults to *False* for quizzes and to *True* for regular polls
+     * Pass *True* if the poll allows changing the chosen answer options, defaults to *False* for quizzes and to *True* for regular polls
      */
     allows_revoting?: boolean
     /**
@@ -2075,7 +2075,7 @@ export interface BanChatMemberParams {
      */
     user_id: number
     /**
-     * Date when the user will be unbanned; Unix time. If user is banned for more than 366 days or less than 30 seconds from the current time they are considered to be banned forever. Applied for supergroups and channels only.
+     * Date when the user will be unbanned; Unix time. If the user is banned for more than 366 days or less than 30 seconds from the current time, they are considered to be banned forever. Applied for supergroups and channels only.
      */
     until_date?: number
     /**
@@ -2123,7 +2123,7 @@ export interface RestrictChatMemberParams {
      */
     use_independent_chat_permissions?: boolean
     /**
-     * Date when restrictions will be lifted for the user; Unix time. If user is restricted for more than 366 days or less than 30 seconds from the current time, they are considered to be restricted forever.
+     * Date when restrictions will be lifted for the user; Unix time. If the user is restricted for more than 366 days or less than 30 seconds from the current time, they are considered to be restricted forever.
      */
     until_date?: number
 }
@@ -2165,7 +2165,7 @@ export interface PromoteChatMemberParams {
      */
     can_promote_members?: boolean
     /**
-     * Pass *True* if the administrator can change chat title, photo and other settings
+     * Pass *True* if the administrator can change the chat title, photo and other settings
      */
     can_change_info?: boolean
     /**
@@ -2673,7 +2673,12 @@ export interface DeleteChatStickerSetParams {
 }
 
 export type CreateForumTopicIconColor =
-    7322096 | 16766590 | 13338331 | 9367192 | 16749490 | 16478047
+    | 7322096
+    | 16766590
+    | 13338331
+    | 9367192
+    | 16749490
+    | 16478047
 
 /**
  * Params object for {@link APIMethods.createForumTopic | createForumTopic} method
@@ -2856,7 +2861,7 @@ export interface AnswerCallbackQueryParams {
      */
     show_alert?: boolean
     /**
-     * URL that will be opened by the user's client. If you have created a [Game](https://core.telegram.org/bots/api#game) and accepted the conditions via [@BotFather](https://t.me/botfather), specify the URL that opens your game - note that this will only work if the query comes from a [*callback\_game*](https://core.telegram.org/bots/api#inlinekeyboardbutton) button.  
+     * URL that will be opened by the user's client. If you have created a [Game](https://core.telegram.org/bots/api#game) and accepted the conditions via [@BotFather](https://t.me/botfather), specify the URL that opens your game - note that this will only work if the query comes from a [*callback\_game*](https://core.telegram.org/bots/api#inlinekeyboardbutton) button.
      *
      * Otherwise, you may use links like `t.me/your_bot?start=XXXX` that open your bot with a parameter.
      */
@@ -3207,7 +3212,7 @@ export interface SetMyDefaultAdministratorRightsParams {
  */
 export interface GetMyDefaultAdministratorRightsParams {
     /**
-     * Pass *True* to get default administrator rights of the bot in channels. Otherwise, default administrator rights of the bot for groups and supergroups will be returned.
+     * Pass *True* to get the default administrator rights of the bot in channels. Otherwise, the default administrator rights of the bot for groups and supergroups will be returned.
      */
     for_channels?: boolean
 }
@@ -3337,7 +3342,7 @@ export interface RemoveUserVerificationParams {
  */
 export interface RemoveChatVerificationParams {
     /**
-     * Unique identifier for the target chat or username of the target bot or channel in the format `@username`
+     * Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`
      */
     chat_id: number | string
 }
@@ -3535,7 +3540,7 @@ export interface GetBusinessAccountGiftsParams {
      */
     sort_by_price?: boolean
     /**
-     * Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+     * Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
      */
     offset?: string
     /**
@@ -3677,7 +3682,7 @@ export interface UpgradeGiftParams {
      */
     keep_original_details?: boolean
     /**
-     * The amount of Telegram Stars that will be paid for the upgrade from the business account balance. If `gift.prepaid_upgrade_star_count > 0`, then pass 0, otherwise, the *can\_transfer\_stars* business bot right is required and `gift.upgrade_star_count` must be passed.
+     * The amount of Telegram Stars that will be paid for the upgrade from the business account balance. If `gift.prepaid_upgrade_star_count > 0`, then pass 0; otherwise, the *can\_transfer\_stars* business bot right is required and `gift.upgrade_star_count` must be passed.
      */
     star_count?: number
 }
@@ -3691,11 +3696,11 @@ export interface TransferGiftParams {
      */
     business_connection_id: string
     /**
-     * Unique identifier of the regular gift that should be transferred
+     * Unique identifier of the unique gift that should be transferred
      */
     owned_gift_id: string
     /**
-     * Unique identifier of the chat which will own the gift. The chat must be active in the last 24 hours.
+     * Unique identifier of the chat which will own the gift. The chat must have been active in the last 24 hours.
      */
     new_owner_chat_id: number
     /**
@@ -3937,7 +3942,7 @@ export interface EditMessageTextParams {
      */
     link_preview_options?: Objects.TelegramLinkPreviewOptions
     /**
-     * New rich content of the message; required if *text* isn't specified. Direct upload of new files and explicit upload of files by a URL isn't supported when an inline message is edited.
+     * New rich content of the message; required if *text* isn't specified. Direct upload of new files and explicit upload of files by a URL aren't supported when an inline message is edited.
      */
     rich_message?: Objects.TelegramInputRichMessage
     /**
@@ -3981,7 +3986,7 @@ export interface EditMessageCaptionParams {
      */
     caption_entities?: Objects.TelegramMessageEntity[]
     /**
-     * Pass *True* if the caption must be shown above the message media. Supported only for animation, photo and video messages.
+     * Pass *True* if the caption must be shown above the message media. Supported only for animation, live photo, paid media, photo, video and widget messages.
      */
     show_caption_above_media?: boolean
     /**
@@ -4109,7 +4114,7 @@ export interface StopMessageLiveLocationParams {
  */
 export interface EditMessageChecklistParams {
     /**
-     * Unique identifier of the business connection on behalf of which the message will be sent
+     * Unique identifier of the business connection on behalf of which the message to be edited was sent
      */
     business_connection_id: string
     /**
@@ -4329,7 +4334,7 @@ export interface EditEphemeralMessageCaptionParams {
      */
     caption_entities?: Objects.TelegramMessageEntity[]
     /**
-     * Pass *True* if the caption must be shown above the message media. Supported only for animation, photo and video messages.
+     * Pass *True* if the caption must be shown above the message media. Supported only for animation, live photo, photo and video messages.
      */
     show_caption_above_media?: boolean
     /**
@@ -4377,7 +4382,7 @@ export interface ApproveSuggestedPostParams {
      */
     message_id: number
     /**
-     * Point in time (Unix timestamp) when the post is expected to be published; omit if the date has already been specified when the suggested post was created. If specified, then the date must be not more than 2678400 seconds (30 days) in the future.
+     * Point in time (Unix timestamp) when the post is expected to be published; omit if the date has already been specified when the suggested post was created. If specified, then the date must not be more than 2678400 seconds (30 days) in the future.
      */
     send_date?: number
 }
@@ -4715,7 +4720,7 @@ export interface SetStickerKeywordsParams {
      */
     sticker: string
     /**
-     * A JSON-serialized list of 0-20 search keywords for the sticker with total length of up to 64 characters
+     * A JSON-serialized list of 0-20 search keywords for the sticker with a total length of up to 64 characters
      */
     keywords?: string[]
 }
@@ -4801,7 +4806,7 @@ export interface DeleteStickerSetParams {
  */
 export interface SendRichMessageParams {
     /**
-     * Unique identifier of the business connection on behalf of which the message will be sent. Bot can send rich messages on behalf of a business account only if the corresponding user can send rich messages.
+     * Unique identifier of the business connection on behalf of which the message will be sent. The bot can send rich messages on behalf of a business account only if the corresponding user can send rich messages.
      */
     business_connection_id?: string
     /**
@@ -4879,7 +4884,7 @@ export interface SendRichMessageDraftParams {
      */
     draft_id: number
     /**
-     * The partial message to be streamed. Direct upload of new files and explicit upload of files by a URL isn't supported.
+     * The partial message to be streamed. Direct upload of new files and explicit upload of files by a URL aren't supported.
      */
     rich_message: Objects.TelegramInputRichMessage
     /**
@@ -4947,7 +4952,7 @@ export interface SendInvoiceParams {
      */
     description: string
     /**
-     * Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user, use it for your internal processes.
+     * Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes.
      */
     payload: string
     /**
@@ -4963,11 +4968,11 @@ export interface SendInvoiceParams {
      */
     prices: Objects.TelegramLabeledPrice[]
     /**
-     * The maximum accepted amount for tips in the *smallest units* of the currency (integer, **not** float/double). For example, for a maximum tip of `US$ 1.45` pass `max_tip_amount = 145`. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json), it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in [Telegram Stars](https://t.me/BotNews/90).
+     * The maximum accepted amount for tips in the *smallest units* of the currency (integer, **not** float/double). For example, for a maximum tip of `US$ 1.45` pass `max_tip_amount = 145`. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json); it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in [Telegram Stars](https://t.me/BotNews/90).
      */
     max_tip_amount?: number
     /**
-     * A JSON-serialized Array of suggested amounts of tips in the *smallest units* of the currency (integer, **not** float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increased order and must not exceed *max\_tip\_amount*.
+     * A JSON-serialized Array of suggested amounts of tips in the *smallest units* of the currency (integer, **not** float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed *max\_tip\_amount*.
      */
     suggested_tip_amounts?: number[]
     /**
@@ -4975,7 +4980,7 @@ export interface SendInvoiceParams {
      */
     start_parameter?: string
     /**
-     * JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of required fields should be provided by the payment provider.
+     * JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of the required fields should be provided by the payment provider.
      */
     provider_data?: string
     /**
@@ -5071,7 +5076,7 @@ export interface CreateInvoiceLinkParams {
      */
     description: string
     /**
-     * Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user, use it for your internal processes.
+     * Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes.
      */
     payload: string
     /**
@@ -5087,19 +5092,19 @@ export interface CreateInvoiceLinkParams {
      */
     prices: Objects.TelegramLabeledPrice[]
     /**
-     * The number of seconds the subscription will be active for before the next payment. The currency must be set to “XTR” (Telegram Stars) if the parameter is used. Currently, it must always be 2592000 (30 days) if specified. Any number of subscriptions can be active for a given bot at the same time, including multiple concurrent subscriptions from the same user. Subscription price must no exceed 10000 Telegram Stars.
+     * The number of seconds the subscription will be active for before the next payment. The currency must be set to “XTR” (Telegram Stars) if the parameter is used. Currently, it must always be 2592000 (30 days) if specified. Any number of subscriptions can be active for a given bot at the same time, including multiple concurrent subscriptions from the same user. Subscription price must not exceed 10000 Telegram Stars.
      */
     subscription_period?: number
     /**
-     * The maximum accepted amount for tips in the *smallest units* of the currency (integer, **not** float/double). For example, for a maximum tip of `US$ 1.45` pass `max_tip_amount = 145`. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json), it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in [Telegram Stars](https://t.me/BotNews/90).
+     * The maximum accepted amount for tips in the *smallest units* of the currency (integer, **not** float/double). For example, for a maximum tip of `US$ 1.45` pass `max_tip_amount = 145`. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json); it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in [Telegram Stars](https://t.me/BotNews/90).
      */
     max_tip_amount?: number
     /**
-     * A JSON-serialized Array of suggested amounts of tips in the *smallest units* of the currency (integer, **not** float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increased order and must not exceed *max\_tip\_amount*.
+     * A JSON-serialized Array of suggested amounts of tips in the *smallest units* of the currency (integer, **not** float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed *max\_tip\_amount*.
      */
     suggested_tip_amounts?: number[]
     /**
-     * JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of required fields should be provided by the payment provider.
+     * JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of the required fields should be provided by the payment provider.
      */
     provider_data?: string
     /**
@@ -5165,7 +5170,7 @@ export interface AnswerShippingQueryParams {
      */
     shipping_options?: Objects.TelegramShippingOption[]
     /**
-     * Required if *ok* is *False*. Error message in human readable form that explains why it is impossible to complete the order (e.g. “Sorry, delivery to your desired address is unavailable”). Telegram will display this message to the user.
+     * Required if *ok* is *False*. Error message in human-readable form that explains why it is impossible to complete the order (e.g. “Sorry, delivery to your desired address is unavailable”). Telegram will display this message to the user.
      */
     error_message?: string
 }
@@ -5183,7 +5188,7 @@ export interface AnswerPreCheckoutQueryParams {
      */
     ok: boolean
     /**
-     * Required if *ok* is *False*. Error message in human readable form that explains the reason for failure to proceed with the checkout (e.g. "Sorry, somebody just bought the last of our amazing black T-shirts while you were busy filling out your payment details. Please choose a different color or garment!"). Telegram will display this message to the user.
+     * Required if *ok* is *False*. Error message in human-readable form that explains the reason for failure to proceed with the checkout (e.g. "Sorry, somebody just bought the last of our amazing black T-shirts while you were busy filling out your payment details. Please choose a different color or garment!"). Telegram will display this message to the user.
      */
     error_message?: string
 }
