@@ -37,9 +37,12 @@ jobs:
               run: bun scripts/generate-changelog.ts
 
             - name: Publish package to JSR
+              id: publish_jsr
               run: bunx jsr publish
 
             - name: Setup Node for npm trusted publishing
+              id: setup_node
+              if: ${{ always() && steps.publish_jsr.outcome != 'skipped' }}
               uses: actions/setup-node@v6
               with:
                   node-version: "24"
@@ -47,9 +50,17 @@ jobs:
                   package-manager-cache: false
 
             - name: Publish package to NPM
-              run: npm publish --access public
+              id: publish_npm
+              if: ${{ always() && steps.publish_jsr.outcome != 'skipped' && steps.setup_node.outcome == 'success' }}
+              run: |
+                  if npm view "@gramio/types@${{ steps.version.outputs.version }}" version >/dev/null 2>&1; then
+                      echo "@gramio/types@${{ steps.version.outputs.version }} is already published; skipping."
+                  else
+                      npm publish --access public
+                  fi
 
             - name: GitHub Release
+              if: ${{ always() && steps.publish_npm.outcome == 'success' }}
               uses: ncipollo/release-action@v1
               with:
                   token: ${{ secrets.GITHUB_TOKEN }}

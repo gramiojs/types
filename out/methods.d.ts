@@ -13,7 +13,7 @@
  *
  * Based on Bot API v10.5 (22.11.2026)
  *
- * Generated at 22.11.2026, 17:29:50 using [types](https://github.com/gramiojs/types) and [schema](https://github.com/gramiojs/schema-parser) generators
+ * Generated at 19.12.2026, 15:46:34 using [types](https://github.com/gramiojs/types) and [schema](https://github.com/gramiojs/schema-parser) generators
  */
 
 import type {
@@ -38,7 +38,7 @@ export interface APIMethods {
         Objects.TelegramUpdate[]
     >
     /**
-     * Use this method to specify a URL and receive incoming updates via an outgoing webhook. Whenever there is an update for the bot, we will send an HTTPS POST request to the specified URL, containing a JSON-serialized [Update](https://core.telegram.org/bots/api#update). In case of an unsuccessful request (a request with response [HTTP status code](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes) different from `2XY`), we will repeat the request and give up after a reasonable amount of attempts. Returns *True* on success.
+     * Use this method to specify a URL and receive incoming updates via an outgoing webhook. Whenever there is an update for the bot, we will send an HTTPS POST request to the specified URL, containing a JSON-serialized [Update](https://core.telegram.org/bots/api#update). In case of an unsuccessful request (a request with response [HTTP status code](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes) different from `2XY`), we will repeat the request and give up after a reasonable number of attempts. Returns *True* on success.
      *
      * If you'd like to make sure that the webhook was set by you, you can specify secret data in the parameter *secret\_token*. If specified, the request will contain a header “X-Telegram-Bot-Api-Secret-Token” with the secret token as content.
      *
@@ -52,19 +52,19 @@ export interface APIMethods {
      */
     deleteWebhook: CallAPIWithOptionalParams<Params.DeleteWebhookParams, true>
     /**
-     * Use this method to get current webhook status. Requires no parameters. On success, returns a [WebhookInfo](https://core.telegram.org/bots/api#webhookinfo) object. If the bot is using [getUpdates](https://core.telegram.org/bots/api#getupdates), will return an object with the *url* field empty.
+     * Use this method to get the current webhook status. Requires no parameters. On success, returns a [WebhookInfo](https://core.telegram.org/bots/api#webhookinfo) object. If the bot is using [getUpdates](https://core.telegram.org/bots/api#getupdates), it will return an object with the *url* field empty.
      *
      * [Documentation](https://core.telegram.org/bots/api/#getwebhookinfo)
      */
     getWebhookInfo: CallAPIWithoutParams<Objects.TelegramWebhookInfo>
     /**
-     * A simple method for testing your bot's authentication token. Requires no parameters. Returns information about the bot in form of a [BotFullInfo](https://core.telegram.org/bots/api#botfullinfo) object.
+     * A simple method for testing your bot's authentication token. Requires no parameters. Returns information about the bot in the form of a [BotFullInfo](https://core.telegram.org/bots/api#botfullinfo) object.
      *
      * [Documentation](https://core.telegram.org/bots/api/#getme)
      */
     getMe: CallAPIWithoutParams<Objects.TelegramBotFullInfo>
     /**
-     * Use this method to log out from the cloud Bot API server before launching the bot locally. You **must** log out the bot before running it locally, otherwise there is no guarantee that the bot will receive updates. After a successful call, you can immediately log in on a local server, but will not be able to log in back to the cloud Bot API server for 10 minutes. Returns *True* on success. Requires no parameters.
+     * Use this method to log out from the cloud Bot API server before launching the bot locally. You **must** log out the bot before running it locally; otherwise, there is no guarantee that the bot will receive updates. After a successful call, you can immediately log in on a local server, but will not be able to log back in to the cloud Bot API server for 10 minutes. Returns *True* on success. Requires no parameters.
      *
      * [Documentation](https://core.telegram.org/bots/api/#logout)
      */
@@ -127,7 +127,7 @@ export interface APIMethods {
      */
     sendLivePhoto: CallAPI<Params.SendLivePhotoParams, Objects.TelegramMessage>
     /**
-     * Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send audio files of up to 50 MB in size, this limit may be changed in the future.
+     * Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send audio files of up to 50 MB in size; this limit may be changed in the future.
      *
      * For sending voice messages, use the [sendVoice](https://core.telegram.org/bots/api#sendvoice) method instead.
      *
@@ -135,31 +135,31 @@ export interface APIMethods {
      */
     sendAudio: CallAPI<Params.SendAudioParams, Objects.TelegramMessage>
     /**
-     * Use this method to send general files. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send files of any type of up to 50 MB in size, this limit may be changed in the future.
+     * Use this method to send general files. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send files of any type of up to 50 MB in size; this limit may be changed in the future.
      *
      * [Documentation](https://core.telegram.org/bots/api/#senddocument)
      */
     sendDocument: CallAPI<Params.SendDocumentParams, Objects.TelegramMessage>
     /**
-     * Use this method to send video files, Telegram clients support MPEG4 videos (other formats may be sent as [Document](https://core.telegram.org/bots/api#document)). On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send video files of up to 50 MB in size, this limit may be changed in the future.
+     * Use this method to send video files; Telegram clients support MPEG4 videos (other formats may be sent as [Document](https://core.telegram.org/bots/api#document)). On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send video files of up to 50 MB in size; this limit may be changed in the future.
      *
      * [Documentation](https://core.telegram.org/bots/api/#sendvideo)
      */
     sendVideo: CallAPI<Params.SendVideoParams, Objects.TelegramMessage>
     /**
-     * Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send animation files of up to 50 MB in size, this limit may be changed in the future.
+     * Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send animation files of up to 50 MB in size; this limit may be changed in the future.
      *
      * [Documentation](https://core.telegram.org/bots/api/#sendanimation)
      */
     sendAnimation: CallAPI<Params.SendAnimationParams, Objects.TelegramMessage>
     /**
-     * Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format (other formats may be sent as [Audio](https://core.telegram.org/bots/api#audio) or [Document](https://core.telegram.org/bots/api#document)). On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send voice messages of up to 50 MB in size, this limit may be changed in the future.
+     * Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format (other formats may be sent as [Audio](https://core.telegram.org/bots/api#audio) or [Document](https://core.telegram.org/bots/api#document)). On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send voice messages of up to 50 MB in size; this limit may be changed in the future.
      *
      * [Documentation](https://core.telegram.org/bots/api/#sendvoice)
      */
     sendVoice: CallAPI<Params.SendVoiceParams, Objects.TelegramMessage>
     /**
-     * Use this method to send a rounded square MPEG4 video of up to 1 minute long. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned.
+     * Use this method to send a rounded square MPEG4 video up to 1 minute long. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned.
      *
      * [Documentation](https://core.telegram.org/bots/api/#sendvideonote)
      */
@@ -171,7 +171,7 @@ export interface APIMethods {
      */
     sendWidget: CallAPI<Params.SendWidgetParams, Objects.TelegramMessage>
     /**
-     * Use this method to send again a shared widget created by the bot. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned.
+     * Use this method to resend a shared widget created by the bot. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned.
      *
      * [Documentation](https://core.telegram.org/bots/api/#sendsharedwidget)
      */
@@ -186,7 +186,7 @@ export interface APIMethods {
      */
     sendPaidMedia: CallAPI<Params.SendPaidMediaParams, Objects.TelegramMessage>
     /**
-     * Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can be only grouped in an album with messages of the same type. On success, an Array of [Message](https://core.telegram.org/bots/api#message) objects that were sent is returned.
+     * Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can only be grouped in an album with messages of the same type. On success, an Array of [Message](https://core.telegram.org/bots/api#message) objects that were sent is returned.
      *
      * [Documentation](https://core.telegram.org/bots/api/#sendmediagroup)
      */
@@ -195,7 +195,7 @@ export interface APIMethods {
         Objects.TelegramMessage[]
     >
     /**
-     * Use this method to send point on the map. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned.
+     * Use this method to send a point on the map. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned.
      *
      * [Documentation](https://core.telegram.org/bots/api/#sendlocation)
      */
@@ -334,7 +334,7 @@ export interface APIMethods {
      */
     unbanChatSenderChat: CallAPI<Params.UnbanChatSenderChatParams, true>
     /**
-     * Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the *can\_restrict\_members* administrator rights. Returns *True* on success.
+     * Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the *can\_restrict\_members* administrator right. Returns *True* on success.
      *
      * [Documentation](https://core.telegram.org/bots/api/#setchatpermissions)
      */
@@ -346,7 +346,7 @@ export interface APIMethods {
      */
     exportChatInviteLink: CallAPI<Params.ExportChatInviteLinkParams, string>
     /**
-     * Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. The link can be revoked using the method [revokeChatInviteLink](https://core.telegram.org/bots/api#revokechatinvitelink). Returns the new invite link as [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) object.
+     * Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. The link can be revoked using the method [revokeChatInviteLink](https://core.telegram.org/bots/api#revokechatinvitelink). Returns the new invite link as a [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) object.
      *
      * [Documentation](https://core.telegram.org/bots/api/#createchatinvitelink)
      */
@@ -364,7 +364,7 @@ export interface APIMethods {
         Objects.TelegramChatInviteLink
     >
     /**
-     * Use this method to create a [subscription invite link](https://telegram.org/blog/superchannels-star-reactions-subscriptions#star-subscriptions) for a channel chat. The bot must have the *can\_invite\_users* administrator rights. The link can be edited using the method [editChatSubscriptionInviteLink](https://core.telegram.org/bots/api#editchatsubscriptioninvitelink) or revoked using the method [revokeChatInviteLink](https://core.telegram.org/bots/api#revokechatinvitelink). Returns the new invite link as a [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) object.
+     * Use this method to create a [subscription invite link](https://telegram.org/blog/superchannels-star-reactions-subscriptions#star-subscriptions) for a channel chat. The bot must have the *can\_invite\_users* administrator right. The link can be edited using the method [editChatSubscriptionInviteLink](https://core.telegram.org/bots/api#editchatsubscriptioninvitelink) or revoked using the method [revokeChatInviteLink](https://core.telegram.org/bots/api#revokechatinvitelink). Returns the new invite link as a [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) object.
      *
      * [Documentation](https://core.telegram.org/bots/api/#createchatsubscriptioninvitelink)
      */
@@ -373,7 +373,7 @@ export interface APIMethods {
         Objects.TelegramChatInviteLink
     >
     /**
-     * Use this method to edit a subscription invite link created by the bot. The bot must have the *can\_invite\_users* administrator rights. Returns the edited invite link as a [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) object.
+     * Use this method to edit a subscription invite link created by the bot. The bot must have the *can\_invite\_users* administrator right. Returns the edited invite link as a [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) object.
      *
      * [Documentation](https://core.telegram.org/bots/api/#editchatsubscriptioninvitelink)
      */
@@ -382,7 +382,7 @@ export interface APIMethods {
         Objects.TelegramChatInviteLink
     >
     /**
-     * Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link is automatically generated. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the revoked invite link as [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) object.
+     * Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link is automatically generated. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the revoked invite link as a [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) object.
      *
      * [Documentation](https://core.telegram.org/bots/api/#revokechatinvitelink)
      */
@@ -541,25 +541,25 @@ export interface APIMethods {
         Objects.TelegramForumTopic
     >
     /**
-     * Use this method to edit name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the *can\_manage\_topics* administrator rights, unless it is the creator of the topic. Returns *True* on success.
+     * Use this method to edit the name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the *can\_manage\_topics* administrator right, unless it is the creator of the topic. Returns *True* on success.
      *
      * [Documentation](https://core.telegram.org/bots/api/#editforumtopic)
      */
     editForumTopic: CallAPI<Params.EditForumTopicParams, true>
     /**
-     * Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can\_manage\_topics* administrator rights, unless it is the creator of the topic. Returns *True* on success.
+     * Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can\_manage\_topics* administrator right, unless it is the creator of the topic. Returns *True* on success.
      *
      * [Documentation](https://core.telegram.org/bots/api/#closeforumtopic)
      */
     closeForumTopic: CallAPI<Params.CloseForumTopicParams, true>
     /**
-     * Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can\_manage\_topics* administrator rights, unless it is the creator of the topic. Returns *True* on success.
+     * Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can\_manage\_topics* administrator right, unless it is the creator of the topic. Returns *True* on success.
      *
      * [Documentation](https://core.telegram.org/bots/api/#reopenforumtopic)
      */
     reopenForumTopic: CallAPI<Params.ReopenForumTopicParams, true>
     /**
-     * Use this method to delete a forum topic along with all its messages in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the *can\_delete\_messages* administrator rights. Returns *True* on success.
+     * Use this method to delete a forum topic along with all its messages in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the *can\_delete\_messages* administrator right. Returns *True* on success.
      *
      * [Documentation](https://core.telegram.org/bots/api/#deleteforumtopic)
      */
@@ -574,31 +574,31 @@ export interface APIMethods {
         true
     >
     /**
-     * Use this method to edit the name of the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can\_manage\_topics* administrator rights. Returns *True* on success.
+     * Use this method to edit the name of the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can\_manage\_topics* administrator right. Returns *True* on success.
      *
      * [Documentation](https://core.telegram.org/bots/api/#editgeneralforumtopic)
      */
     editGeneralForumTopic: CallAPI<Params.EditGeneralForumTopicParams, true>
     /**
-     * Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can\_manage\_topics* administrator rights. Returns *True* on success.
+     * Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can\_manage\_topics* administrator right. Returns *True* on success.
      *
      * [Documentation](https://core.telegram.org/bots/api/#closegeneralforumtopic)
      */
     closeGeneralForumTopic: CallAPI<Params.CloseGeneralForumTopicParams, true>
     /**
-     * Use this method to reopen a closed 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can\_manage\_topics* administrator rights. The topic will be automatically unhidden if it was hidden. Returns *True* on success.
+     * Use this method to reopen a closed 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can\_manage\_topics* administrator right. The topic will be automatically unhidden if it was hidden. Returns *True* on success.
      *
      * [Documentation](https://core.telegram.org/bots/api/#reopengeneralforumtopic)
      */
     reopenGeneralForumTopic: CallAPI<Params.ReopenGeneralForumTopicParams, true>
     /**
-     * Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can\_manage\_topics* administrator rights. The topic will be automatically closed if it was open. Returns *True* on success.
+     * Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can\_manage\_topics* administrator right. The topic will be automatically closed if it was open. Returns *True* on success.
      *
      * [Documentation](https://core.telegram.org/bots/api/#hidegeneralforumtopic)
      */
     hideGeneralForumTopic: CallAPI<Params.HideGeneralForumTopicParams, true>
     /**
-     * Use this method to unhide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can\_manage\_topics* administrator rights. Returns *True* on success.
+     * Use this method to unhide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can\_manage\_topics* administrator right. Returns *True* on success.
      *
      * [Documentation](https://core.telegram.org/bots/api/#unhidegeneralforumtopic)
      */
@@ -684,7 +684,7 @@ export interface APIMethods {
         true
     >
     /**
-     * Use this method to change settings of the bot. Settings that aren't specified remain unchanged. Returns *True* on success.
+     * Use this method to change the settings of the bot. Settings that aren't specified remain unchanged. Returns *True* on success.
      *
      * [Documentation](https://core.telegram.org/bots/api/#setmysettings)
      */
@@ -855,25 +855,25 @@ export interface APIMethods {
      */
     removeChatVerification: CallAPI<Params.RemoveChatVerificationParams, true>
     /**
-     * Marks incoming message as read on behalf of a business account. Requires the *can\_read\_messages* business bot right. Returns *True* on success.
+     * Marks an incoming message as read on behalf of a business account. Requires the *can\_read\_messages* business bot right. Returns *True* on success.
      *
      * [Documentation](https://core.telegram.org/bots/api/#readbusinessmessage)
      */
     readBusinessMessage: CallAPI<Params.ReadBusinessMessageParams, true>
     /**
-     * Delete messages on behalf of a business account. Requires the *can\_delete\_sent\_messages* business bot right to delete messages sent by the bot itself, or the *can\_delete\_all\_messages* business bot right to delete any message. Returns *True* on success.
+     * Deletes messages on behalf of a business account. Requires the *can\_delete\_sent\_messages* business bot right to delete messages sent by the bot itself, or the *can\_delete\_all\_messages* business bot right to delete any message. Returns *True* on success.
      *
      * [Documentation](https://core.telegram.org/bots/api/#deletebusinessmessages)
      */
     deleteBusinessMessages: CallAPI<Params.DeleteBusinessMessagesParams, true>
     /**
-     * Changes the first and last name of a managed business account. Requires the *can\_change\_name* business bot right. Returns *True* on success.
+     * Changes the first and last name of a managed business account. Requires the *can\_edit\_name* business bot right. Returns *True* on success.
      *
      * [Documentation](https://core.telegram.org/bots/api/#setbusinessaccountname)
      */
     setBusinessAccountName: CallAPI<Params.SetBusinessAccountNameParams, true>
     /**
-     * Changes the username of a managed business account. Requires the *can\_change\_username* business bot right. Returns *True* on success.
+     * Changes the username of a managed business account. Requires the *can\_edit\_username* business bot right. Returns *True* on success.
      *
      * [Documentation](https://core.telegram.org/bots/api/#setbusinessaccountusername)
      */
@@ -882,7 +882,7 @@ export interface APIMethods {
         true
     >
     /**
-     * Changes the bio of a managed business account. Requires the *can\_change\_bio* business bot right. Returns *True* on success.
+     * Changes the bio of a managed business account. Requires the *can\_edit\_bio* business bot right. Returns *True* on success.
      *
      * [Documentation](https://core.telegram.org/bots/api/#setbusinessaccountbio)
      */
@@ -975,7 +975,7 @@ export interface APIMethods {
      */
     upgradeGift: CallAPI<Params.UpgradeGiftParams, true>
     /**
-     * Transfers an owned unique gift to another user. Requires the *can\_transfer\_and\_upgrade\_gifts* business bot right. Requires *can\_transfer\_stars* business bot right if the transfer is paid. Returns *True* on success.
+     * Transfers an owned unique gift to another user. Requires the *can\_transfer\_and\_upgrade\_gifts* business bot right. Requires the *can\_transfer\_stars* business bot right if the transfer is paid. Returns *True* on success.
      *
      * [Documentation](https://core.telegram.org/bots/api/#transfergift)
      */
@@ -1041,7 +1041,7 @@ export interface APIMethods {
         Objects.TelegramPreparedKeyboardButton
     >
     /**
-     * Use this method to edit text, rich and [game](https://core.telegram.org/bots/api#games) messages. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned, otherwise *True* is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.
+     * Use this method to edit text, rich and [game](https://core.telegram.org/bots/api#games) messages. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned; otherwise, *True* is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.
      *
      * [Documentation](https://core.telegram.org/bots/api/#editmessagetext)
      */
@@ -1050,7 +1050,7 @@ export interface APIMethods {
         Objects.TelegramMessage | true
     >
     /**
-     * Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned, otherwise *True* is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.
+     * Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned; otherwise, *True* is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.
      *
      * [Documentation](https://core.telegram.org/bots/api/#editmessagecaption)
      */
@@ -1059,7 +1059,7 @@ export interface APIMethods {
         Objects.TelegramMessage | true
     >
     /**
-     * Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with a media. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a video otherwise. When an inline message is edited, a new file can't be uploaded; use a previously uploaded file via its file\_id or specify a URL. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned, otherwise *True* is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.
+     * Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with media. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a video otherwise. When an inline message is edited, a new file can't be uploaded; use a previously uploaded file via its file\_id or specify a URL. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned; otherwise, *True* is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.
      *
      * [Documentation](https://core.telegram.org/bots/api/#editmessagemedia)
      */
@@ -1068,7 +1068,7 @@ export interface APIMethods {
         Objects.TelegramMessage | true
     >
     /**
-     * Use this method to edit live location messages. A location can be edited until its *live\_period* expires or editing is explicitly disabled by a call to [stopMessageLiveLocation](https://core.telegram.org/bots/api#stopmessagelivelocation). On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned, otherwise *True* is returned.
+     * Use this method to edit live location messages. A location can be edited until its *live\_period* expires or editing is explicitly disabled by a call to [stopMessageLiveLocation](https://core.telegram.org/bots/api#stopmessagelivelocation). On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned; otherwise, *True* is returned.
      *
      * [Documentation](https://core.telegram.org/bots/api/#editmessagelivelocation)
      */
@@ -1077,7 +1077,7 @@ export interface APIMethods {
         Objects.TelegramMessage | true
     >
     /**
-     * Use this method to stop updating a live location message before *live\_period* expires. On success, if the message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned, otherwise *True* is returned.
+     * Use this method to stop updating a live location message before *live\_period* expires. On success, if the message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned; otherwise, *True* is returned.
      *
      * [Documentation](https://core.telegram.org/bots/api/#stopmessagelivelocation)
      */
@@ -1110,7 +1110,7 @@ export interface APIMethods {
      */
     editSharedWidgetData: CallAPI<Params.EditSharedWidgetDataParams, true>
     /**
-     * Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned, otherwise *True* is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.
+     * Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned; otherwise, *True* is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.
      *
      * [Documentation](https://core.telegram.org/bots/api/#editmessagereplymarkup)
      */
@@ -1173,16 +1173,16 @@ export interface APIMethods {
      */
     declineSuggestedPost: CallAPI<Params.DeclineSuggestedPostParams, true>
     /**
-     * Use this method to delete a message, including service messages, with the following limitations:  
-     * \- A message can only be deleted if it was sent less than 48 hours ago.  
-     * \- Service messages about a supergroup, channel, or forum topic creation can't be deleted.  
-     * \- A dice message in a private chat can only be deleted if it was sent more than 24 hours ago.  
-     * \- Bots can delete outgoing messages in private chats, groups, and supergroups.  
-     * \- Bots can delete incoming messages in private chats.  
-     * \- Bots granted *can\_post\_messages* permissions can delete outgoing messages in channels.  
-     * \- If the bot is an administrator of a group, it can delete any message there.  
-     * \- If the bot has *can\_delete\_messages* administrator right in a supergroup or a channel, it can delete any message there.  
-     * \- If the bot has *can\_manage\_direct\_messages* administrator right in a channel, it can delete any message in the corresponding direct messages chat.  
+     * Use this method to delete a message, including service messages, with the following limitations:
+     * \- A message can only be deleted if it was sent less than 48 hours ago.
+     * \- Service messages about a supergroup, channel, or forum topic creation can't be deleted.
+     * \- A dice message in a private chat can only be deleted if it was sent more than 24 hours ago.
+     * \- Bots can delete outgoing messages in private chats, groups, and supergroups.
+     * \- Bots can delete incoming messages in private chats.
+     * \- Bots granted *can\_post\_messages* permissions can delete outgoing messages in channels.
+     * \- If the bot is an administrator of a group, it can delete any message there.
+     * \- If the bot has the *can\_delete\_messages* administrator right in a supergroup or a channel, it can delete any message there.
+     * \- If the bot has the *can\_manage\_direct\_messages* administrator right in a channel, it can delete any message in the corresponding direct messages chat.
      * Returns *True* on success.
      *
      * [Documentation](https://core.telegram.org/bots/api/#deletemessage)
@@ -1339,7 +1339,7 @@ export interface APIMethods {
      */
     sendRichMessageDraft: CallAPI<Params.SendRichMessageDraftParams, true>
     /**
-     * Use this method to send answers to an inline query. On success, *True* is returned.  
+     * Use this method to send answers to an inline query. On success, *True* is returned.
      * No more than **50** results per query are allowed.
      *
      * [Documentation](https://core.telegram.org/bots/api/#answerinlinequery)
@@ -1400,7 +1400,7 @@ export interface APIMethods {
         true
     >
     /**
-     * Informs a user that some of the Telegram Passport elements they provided contains errors. The user will not be able to re-submit their Passport to you until the errors are fixed (the contents of the field for which you returned the error must change). Returns *True* on success.
+     * Informs a user that some of the Telegram Passport elements they provided contain errors. The user will not be able to re-submit their Passport to you until the errors are fixed (the contents of the field for which you returned the error must change). Returns *True* on success.
      *
      * Use this if the data submitted by the user doesn't satisfy the standards your service requires for any reason. For example, if a birthday date seems invalid, a submitted document is blurry, a scan shows evidence of tampering, etc. Supply some details in the error message to make sure the user knows how to correct the issues.
      *
@@ -1414,7 +1414,7 @@ export interface APIMethods {
      */
     sendGame: CallAPI<Params.SendGameParams, Objects.TelegramMessage>
     /**
-     * Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the [Message](https://core.telegram.org/bots/api#message) is returned, otherwise *True* is returned. Returns an error, if the new score is not greater than the user's current score in the chat and *force* is *False*.
+     * Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the [Message](https://core.telegram.org/bots/api#message) is returned; otherwise, *True* is returned. Returns an error if the new score is not greater than the user's current score in the chat and *force* is *False*.
      *
      * [Documentation](https://core.telegram.org/bots/api/#setgamescore)
      */

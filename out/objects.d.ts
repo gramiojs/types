@@ -10,21 +10,21 @@
  *
  * Based on Bot API v10.5 (22.11.2026)
  *
- * Generated at 22.11.2026, 17:29:50 using [types](https://github.com/gramiojs/types) and [schema](https://github.com/gramiojs/schema-parser) generators
+ * Generated at 19.12.2026, 15:46:34 using [types](https://github.com/gramiojs/types) and [schema](https://github.com/gramiojs/schema-parser) generators
  */
 
 import type { APIMethods } from "./methods"
 import type { APIMethodReturn } from "./utils"
 
 /**
- * This [object](https://core.telegram.org/bots/api#available-types) represents an incoming update.  
+ * This [object](https://core.telegram.org/bots/api#available-types) represents an incoming update.
  * At most **one** of the optional fields can be present in any given update.
  *
  * [Documentation](https://core.telegram.org/bots/api/#update)
  */
 export interface TelegramUpdate {
     /**
-     * The update's unique identifier. Update identifiers start from a certain positive number and increase sequentially. This identifier becomes especially handy if you're using [webhooks](https://core.telegram.org/bots/api#setwebhook), since it allows you to ignore repeated updates or to restore the correct update sequence, should they get out of order. If there are no new updates for at least a week, then identifier of the next update will be chosen randomly instead of sequentially.
+     * The update's unique identifier. Update identifiers start from a certain positive number and increase sequentially. This identifier becomes especially handy if you're using [webhooks](https://core.telegram.org/bots/api#setwebhook), since it allows you to ignore repeated updates or to restore the correct update sequence, should they get out of order. If there are no new updates for at least a week, then the identifier of the next update will be chosen randomly instead of sequentially.
      */
     update_id: number
     /**
@@ -68,7 +68,7 @@ export interface TelegramUpdate {
      */
     message_reaction?: TelegramMessageReactionUpdated
     /**
-     * *Optional*. Reactions to a message with anonymous reactions were changed. The bot must be an administrator in the chat and must explicitly specify `"message_reaction_count"` in the list of *allowed\_updates* to receive these updates. The updates are grouped and can be sent with delay up to a few minutes.
+     * *Optional*. Reactions to a message with anonymous reactions were changed. The bot must be an administrator in the chat and must explicitly specify `"message_reaction_count"` in the list of *allowed\_updates* to receive these updates. The updates are grouped and can be sent with a delay of up to a few minutes.
      */
     message_reaction_count?: TelegramMessageReactionCountUpdated
     /**
@@ -104,7 +104,7 @@ export interface TelegramUpdate {
      */
     purchased_paid_media?: TelegramPaidMediaPurchased
     /**
-     * *Optional*. New poll state. Bots receive only updates about manually stopped polls and polls, which are sent by the bot.
+     * *Optional*. New poll state. Bots receive only updates about manually stopped polls and polls which are sent by the bot.
      */
     poll?: TelegramPoll
     /**
@@ -132,7 +132,7 @@ export interface TelegramUpdate {
      */
     removed_chat_boost?: TelegramChatBoostRemoved
     /**
-     * *Optional*. A new bot was created to be managed by the bot, or token or owner of a managed bot was changed
+     * *Optional*. A new bot was created to be managed by the bot, or the token or owner of a managed bot was changed
      */
     managed_bot?: TelegramManagedBotUpdated
     /**
@@ -196,7 +196,7 @@ export interface TelegramWebhookInfo {
  */
 export interface TelegramBotFullInfo {
     /**
-     * Unique identifier for this bot. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier.
+     * Unique identifier for this bot. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
      */
     id: number
     /**
@@ -276,7 +276,7 @@ export interface TelegramBotFullInfo {
  */
 export interface TelegramUser {
     /**
-     * Unique identifier for this user or bot. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier.
+     * Unique identifier for this user or bot. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
      */
     id: number
     /**
@@ -318,7 +318,7 @@ export type TelegramChatType = "private" | "group" | "supergroup" | "channel"
  */
 export interface TelegramChat {
     /**
-     * Unique identifier for this chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier.
+     * Unique identifier for this chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
      */
     id: number
     /**
@@ -352,7 +352,10 @@ export interface TelegramChat {
 }
 
 export type TelegramChatFullInfoType =
-    "private" | "group" | "supergroup" | "channel"
+    | "private"
+    | "group"
+    | "supergroup"
+    | "channel"
 
 /**
  * This object contains full information about a chat.
@@ -361,7 +364,7 @@ export type TelegramChatFullInfoType =
  */
 export interface TelegramChatFullInfo {
     /**
-     * Unique identifier for this chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier.
+     * Unique identifier for this chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
      */
     id: number
     /**
@@ -461,7 +464,7 @@ export interface TelegramChatFullInfo {
      */
     bio?: string
     /**
-     * *Optional*. *True*, if privacy settings of the other party in the private chat allows to use `tg://user?id=<user_id>` links only in chats with the user
+     * *Optional*. *True*, if the privacy settings of the other party in the private chat allow using `tg://user?id=<user_id>` links only in chats with the user
      */
     has_private_forwards?: true
     /**
@@ -541,7 +544,7 @@ export interface TelegramChatFullInfo {
      */
     custom_emoji_sticker_set_name?: string
     /**
-     * *Optional*. Unique identifier for the linked chat, i.e. the discussion group identifier for a channel and vice versa; for supergroups and channel chats. This identifier may be greater than 32 bits and some programming languages may have difficulty/silent defects in interpreting it. But it is smaller than 52 bits, so a signed 64 bit integer or double-precision float type are safe for storing this identifier.
+     * *Optional*. Unique identifier for the linked chat, i.e. the discussion group identifier for a channel and vice versa; for supergroups and channel chats. This identifier may be greater than 32 bits and some programming languages may have difficulty/silent defects in interpreting it. But it is smaller than 52 bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
      */
     linked_chat_id?: number
     /**
@@ -857,7 +860,7 @@ export interface TelegramMessage {
      */
     new_chat_title?: string
     /**
-     * *Optional*. A chat photo was change to this value
+     * *Optional*. A chat photo was changed to this value
      */
     new_chat_photo?: TelegramPhotoSize[]
     /**
@@ -869,11 +872,11 @@ export interface TelegramMessage {
      */
     group_chat_created?: true
     /**
-     * *Optional*. Service message: the supergroup has been created. This field can't be received in a message coming through updates, because bot can't be a member of a supergroup when it is created. It can only be found in reply\_to\_message if someone replies to a very first message in a directly created supergroup.
+     * *Optional*. Service message: the supergroup has been created. This field can't be received in a message coming through updates, because a bot can't be a member of a supergroup when it is created. It can only be found in reply\_to\_message if someone replies to the very first message in a directly created supergroup.
      */
     supergroup_chat_created?: true
     /**
-     * *Optional*. Service message: the channel has been created. This field can't be received in a message coming through updates, because bot can't be a member of a channel when it is created. It can only be found in reply\_to\_message if someone replies to a very first message in a channel.
+     * *Optional*. Service message: the channel has been created. This field can't be received in a message coming through updates, because a bot can't be a member of a channel when it is created. It can only be found in reply\_to\_message if someone replies to the very first message in a channel.
      */
     channel_chat_created?: true
     /**
@@ -881,11 +884,11 @@ export interface TelegramMessage {
      */
     message_auto_delete_timer_changed?: TelegramMessageAutoDeleteTimerChanged
     /**
-     * *Optional*. The group has been migrated to a supergroup with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier.
+     * *Optional*. The group has been migrated to a supergroup with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
      */
     migrate_to_chat_id?: number
     /**
-     * *Optional*. The supergroup has been migrated from a group with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier.
+     * *Optional*. The supergroup has been migrated from a group with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
      */
     migrate_from_chat_id?: number
     /**
@@ -1091,7 +1094,7 @@ export interface TelegramMessage {
  */
 export interface TelegramMessageId {
     /**
-     * Unique message identifier. In specific instances (e.g., message containing a video sent to a big chat), the server might automatically schedule a message instead of sending it immediately. In such cases, this field will be 0 and the relevant message will be unusable until it is actually sent.
+     * Unique message identifier. In specific instances (e.g., a message containing a video sent to a big chat), the server might automatically schedule a message instead of sending it immediately. In such cases, this field will be 0 and the relevant message will be unusable until it is actually sent.
      */
     message_id: number
 }
@@ -1125,7 +1128,8 @@ export interface TelegramInaccessibleMessage {
  * [Documentation](https://core.telegram.org/bots/api/#maybeinaccessiblemessage)
  */
 export type TelegramMaybeInaccessibleMessage =
-    TelegramMessage | TelegramInaccessibleMessage
+    | TelegramMessage
+    | TelegramInaccessibleMessage
 
 export type TelegramMessageEntityType =
     | "mention"
@@ -1170,7 +1174,7 @@ export interface TelegramMessageEntity {
      */
     length: number
     /**
-     * *Optional*. For “text\_link” only, URL that will be opened after user taps on the text
+     * *Optional*. For “text\_link” only, URL that will be opened after the user taps on the text
      */
     url?: string
     /**
@@ -1374,7 +1378,7 @@ export interface TelegramReplyParameters {
      */
     quote_entities?: TelegramMessageEntity[]
     /**
-     * *Optional*. A JSON-serialized list of quoted parts of the [rich message](https://core.telegram.org/bots/api#richmessage) to be replied to. Must contain one element for each quoted text of the message in the order of their appearance. Each of the following is a separate quoted text: the text of a paragraph, a heading, a preformatted block, a footer, or a mathematical expression; the text and the credit of a block quotation or a pull quotation; the summary of a details block; the caption and each cell of a table; the text and the credit of a caption of a media block, a collage, a slideshow, or a map. Texts of blocks nested in lists, block quotations, details, collages, and slideshows are separate quoted texts too. The first and the last elements can contain only a part of the corresponding text; all other elements must contain the whole text. Formatting of the quoted parts must be kept, and rich texts must be nested in the same way as in the message received from the server. Mathematical expressions must be quoted entirely. Buttons in [RichBlockButtons](https://core.telegram.org/bots/api#richblockbuttons), anchors and dividers can't be quoted. Up to 32 quoted texts with total length up to 1024 characters can be specified. Only plain text, [RichTextBold](https://core.telegram.org/bots/api#richtextbold), [RichTextItalic](https://core.telegram.org/bots/api#richtextitalic), [RichTextUnderline](https://core.telegram.org/bots/api#richtextunderline), [RichTextStrikethrough](https://core.telegram.org/bots/api#richtextstrikethrough), [RichTextSpoiler](https://core.telegram.org/bots/api#richtextspoiler), [RichTextSubscript](https://core.telegram.org/bots/api#richtextsubscript), [RichTextSuperscript](https://core.telegram.org/bots/api#richtextsuperscript), [RichTextDateTime](https://core.telegram.org/bots/api#richtextdatetime), [RichTextCustomEmoji](https://core.telegram.org/bots/api#richtextcustomemoji), [RichTextMathematicalExpression](https://core.telegram.org/bots/api#richtextmathematicalexpression), and arrays of them are kept in the quote; other rich text types are replaced with their text. If non-empty, then *quote*, *quote\_parse\_mode* and *quote\_entities* are ignored.
+     * *Optional*. A JSON-serialized list of quoted parts of the [rich message](https://core.telegram.org/bots/api#richmessage) to be replied to. Must contain one element for each quoted text of the message in the order of their appearance. Each of the following is a separate quoted text: the text of a paragraph, a heading, a preformatted block, a footer, or a mathematical expression; the text and the credit of a block quotation or a pull quotation; the summary of a details block; the caption and each cell of a table; the text and the credit of a caption of a media block, a collage, a slideshow, or a map. Texts of blocks nested in lists, block quotations, details, collages, and slideshows are separate quoted texts too. The first and the last elements can contain only a part of the corresponding text; all other elements must contain the whole text. Formatting of the quoted parts must be kept, and rich texts must be nested in the same way as in the message received from the server. Mathematical expressions must be quoted entirely. Buttons in [RichBlockButtons](https://core.telegram.org/bots/api#richblockbuttons), anchors and dividers can't be quoted. Up to 32 quoted texts with a total length of up to 1024 characters can be specified. Only plain text, [RichTextBold](https://core.telegram.org/bots/api#richtextbold), [RichTextItalic](https://core.telegram.org/bots/api#richtextitalic), [RichTextUnderline](https://core.telegram.org/bots/api#richtextunderline), [RichTextStrikethrough](https://core.telegram.org/bots/api#richtextstrikethrough), [RichTextSpoiler](https://core.telegram.org/bots/api#richtextspoiler), [RichTextSubscript](https://core.telegram.org/bots/api#richtextsubscript), [RichTextSuperscript](https://core.telegram.org/bots/api#richtextsuperscript), [RichTextDateTime](https://core.telegram.org/bots/api#richtextdatetime), [RichTextCustomEmoji](https://core.telegram.org/bots/api#richtextcustomemoji), [RichTextMathematicalExpression](https://core.telegram.org/bots/api#richtextmathematicalexpression), and arrays of them are kept in the quote; other rich text types are replaced with their text. If non-empty, then *quote*, *quote\_parse\_mode* and *quote\_entities* are ignored.
      */
     quote_rich_texts?: TelegramRichText[]
     /**
@@ -1392,7 +1396,7 @@ export interface TelegramReplyParameters {
 }
 
 /**
- *
+ * Describes the parameters of an ephemeral message to be sent.
  *
  * [Documentation](https://core.telegram.org/bots/api/#ephemeralmessageparameters)
  */
@@ -1586,7 +1590,7 @@ export interface TelegramAnimation {
      */
     mime_type?: string
     /**
-     * *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+     * *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
      */
     file_size?: number
 }
@@ -1626,7 +1630,7 @@ export interface TelegramAudio {
      */
     mime_type?: string
     /**
-     * *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+     * *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
      */
     file_size?: number
     /**
@@ -1662,7 +1666,7 @@ export interface TelegramDocument {
      */
     mime_type?: string
     /**
-     * *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+     * *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
      */
     file_size?: number
 }
@@ -1678,11 +1682,11 @@ export interface TelegramLivePhoto {
      */
     photo?: TelegramPhotoSize[]
     /**
-     * Identifier for the video file which can be used to download or reuse the file
+     * Identifier for the video file, which can be used to download or reuse the file
      */
     file_id: string
     /**
-     * Unique identifier for the video file which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file.
+     * Unique identifier for the video file, which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file.
      */
     file_unique_id: string
     /**
@@ -1702,7 +1706,7 @@ export interface TelegramLivePhoto {
      */
     mime_type?: string
     /**
-     * *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+     * *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
      */
     file_size?: number
 }
@@ -1752,7 +1756,7 @@ export interface TelegramVideoQuality {
      */
     codec: TelegramVideoQualityCodec
     /**
-     * *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+     * *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
      */
     file_size?: number
 }
@@ -1808,7 +1812,7 @@ export interface TelegramVideo {
      */
     mime_type?: string
     /**
-     * *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+     * *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
      */
     file_size?: number
 }
@@ -1868,7 +1872,7 @@ export interface TelegramVoice {
      */
     mime_type?: string
     /**
-     * *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+     * *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
      */
     file_size?: number
 }
@@ -2028,7 +2032,7 @@ export interface TelegramContact {
      */
     last_name?: string
     /**
-     * *Optional*. Contact's user identifier in Telegram. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier.
+     * *Optional*. Contact's user identifier in Telegram. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
      */
     user_id?: number
     /**
@@ -2298,11 +2302,11 @@ export interface TelegramPoll {
      */
     allows_multiple_answers: boolean
     /**
-     * *True*, if the poll allows to change the chosen answer options
+     * *True*, if the poll allows changing the chosen answer options
      */
     allows_revoting: boolean
     /**
-     * *True* if voting is limited to users who have been members of the chat where the poll was originally sent for more than 24 hours
+     * *True*, if voting is limited to users who have been members of the chat where the poll was originally sent for more than 24 hours
      */
     members_only: boolean
     /**
@@ -2486,7 +2490,7 @@ export interface TelegramLocation {
      */
     live_period?: number
     /**
-     * *Optional*. The direction in which user is moving, in degrees; 1-360. For active live locations only.
+     * *Optional*. The direction in which the user is moving, in degrees; 1-360. For active live locations only.
      */
     heading?: number
     /**
@@ -2602,13 +2606,15 @@ export interface TelegramManagedBotUpdated {
      */
     user: TelegramUser
     /**
-     * Information about the bot. Token of the bot can be fetched using the method [getManagedBotToken](https://core.telegram.org/bots/api#getmanagedbottoken).
+     * Information about the bot. The token of the bot can be fetched using the method [getManagedBotToken](https://core.telegram.org/bots/api#getmanagedbottoken).
      */
     bot: TelegramUser
 }
 
 export type TelegramBotSubscriptionUpdatedState =
-    "canceled" | "active" | "failed"
+    | "canceled"
+    | "active"
+    | "failed"
 
 /**
  * This object contains information about changes to a user payment subscription toward the current bot.
@@ -3026,14 +3032,14 @@ export interface TelegramForumTopicEdited {
 export interface TelegramForumTopicReopened {}
 
 /**
- * This object represents a service message about General forum topic hidden in the chat. Currently holds no information.
+ * This object represents a service message about the General forum topic hidden in the chat. Currently holds no information.
  *
  * [Documentation](https://core.telegram.org/bots/api/#generalforumtopichidden)
  */
 export interface TelegramGeneralForumTopicHidden {}
 
 /**
- * This object represents a service message about General forum topic unhidden in the chat. Currently holds no information.
+ * This object represents a service message about the General forum topic unhidden in the chat. Currently holds no information.
  *
  * [Documentation](https://core.telegram.org/bots/api/#generalforumtopicunhidden)
  */
@@ -3094,7 +3100,7 @@ export interface TelegramChatShared {
      */
     request_id: number
     /**
-     * Identifier of the shared chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier. The bot may not have access to the chat and could be unable to use this identifier, unless the chat is already known to the bot by some other means.
+     * Identifier of the shared chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier. The bot may not have access to the chat and could be unable to use this identifier, unless the chat is already known to the bot by some other means.
      */
     chat_id: number
     /**
@@ -3285,7 +3291,8 @@ export interface TelegramSuggestedPostPaid {
 }
 
 export type TelegramSuggestedPostRefundedReason =
-    "post_deleted" | "payment_refunded"
+    | "post_deleted"
+    | "payment_refunded"
 
 /**
  * Describes a service message about a payment refund for a suggested post.
@@ -3361,7 +3368,7 @@ export interface TelegramGiveaway {
      */
     winners_selection_date: number
     /**
-     * The number of users which are supposed to be selected as winners of the giveaway
+     * The number of users who are supposed to be selected as winners of the giveaway
      */
     winner_count: number
     /**
@@ -3373,7 +3380,7 @@ export interface TelegramGiveaway {
      */
     has_public_winners?: true
     /**
-     * *Optional*. Description of additional giveaway prize
+     * *Optional*. Description of an additional giveaway prize
      */
     prize_description?: string
     /**
@@ -3441,7 +3448,7 @@ export interface TelegramGiveawayWinners {
      */
     was_refunded?: true
     /**
-     * *Optional*. Description of additional giveaway prize
+     * *Optional*. Description of an additional giveaway prize
      */
     prize_description?: string
 }
@@ -3549,7 +3556,7 @@ export interface TelegramSuggestedPostParameters {
      */
     price?: TelegramSuggestedPostPrice
     /**
-     * *Optional*. Proposed send date of the post. If specified, then the date must be between 300 second and 2678400 seconds (30 days) in the future. If the field is omitted, then the post can be published at any time within 30 days at the sole discretion of the user who approves it.
+     * *Optional*. Proposed send date of the post. If specified, then the date must be between 300 seconds and 2678400 seconds (30 days) in the future. If the field is omitted, then the post can be published at any time within 30 days at the sole discretion of the user who approves it.
      */
     send_date?: number
 }
@@ -3561,7 +3568,7 @@ export interface TelegramSuggestedPostParameters {
  */
 export interface TelegramDirectMessagesTopic {
     /**
-     * Unique identifier of the topic. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier.
+     * Unique identifier of the topic. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
      */
     topic_id: number
     /**
@@ -3571,7 +3578,7 @@ export interface TelegramDirectMessagesTopic {
 }
 
 /**
- * This object represent a user's profile pictures.
+ * This object represents a user's profile pictures.
  *
  * [Documentation](https://core.telegram.org/bots/api/#userprofilephotos)
  */
@@ -3619,7 +3626,7 @@ export interface TelegramFile {
      */
     file_unique_id: string
     /**
-     * *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+     * *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
      */
     file_size?: number
     /**
@@ -3667,9 +3674,9 @@ export interface TelegramReplyKeyboardMarkup {
      */
     input_field_placeholder?: string
     /**
-     * *Optional*. Use this parameter if you want to show the keyboard to specific users only. Targets: 1) users that are @mentioned in the *text* of the [Message](https://core.telegram.org/bots/api#message) object; 2) if the bot's message is a reply to a message in the same chat and forum topic, sender of the original message.  
+     * *Optional*. Use this parameter if you want to show the keyboard to specific users only. Targets: 1) users that are @mentioned in the *text* of the [Message](https://core.telegram.org/bots/api#message) object; 2) if the bot's message is a reply to a message in the same chat and forum topic, sender of the original message.
      *
-     * *Example:* A user requests to change the bot's language, bot replies to the request with a keyboard to select the new language. Other users in the group don't see the keyboard.
+     * *Example:* A user requests to change the bot's language, and the bot replies to the request with a keyboard to select the new language. Other users in the group don't see the keyboard.
      */
     selective?: boolean
     /**
@@ -3765,7 +3772,7 @@ export interface TelegramKeyboardButtonRequestUsers {
 }
 
 /**
- * This object defines the criteria used to request a suitable chat. Information about the selected chat will be shared with the bot when the corresponding button is pressed. The bot will be granted requested rights in the chat if appropriate. [More about requesting chats »](https://core.telegram.org/bots/features#chat-and-user-selection).
+ * This object defines the criteria used to request a suitable chat. Information about the selected chat will be shared with the bot when the corresponding button is pressed. The bot will be granted the requested rights in the chat if appropriate. [More about requesting chats »](https://core.telegram.org/bots/features#chat-and-user-selection).
  *
  * [Documentation](https://core.telegram.org/bots/api/#keyboardbuttonrequestchat)
  */
@@ -3817,7 +3824,12 @@ export interface TelegramKeyboardButtonRequestChat {
 }
 
 export type TelegramKeyboardButtonRequestManagedBotSuggestedUsername =
-    "agent" | "ai" | "app" | "game" | "gay" | "bot"
+    | "agent"
+    | "ai"
+    | "app"
+    | "game"
+    | "gay"
+    | "bot"
 
 /**
  * This object defines the parameters for the creation of a managed bot. Information about the created bot will be shared with the bot using the update *managed\_bot* and a [Message](https://core.telegram.org/bots/api#message) with the field *managed\_bot\_created*.
@@ -3840,7 +3852,7 @@ export interface TelegramKeyboardButtonRequestManagedBot {
 }
 
 /**
- * This object represents type of a poll, which is allowed to be created and sent when the corresponding button is pressed.
+ * This object represents the type of a poll, which is allowed to be created and sent when the corresponding button is pressed.
  *
  * [Documentation](https://core.telegram.org/bots/api/#keyboardbuttonpolltype)
  */
@@ -3858,13 +3870,13 @@ export interface TelegramKeyboardButtonPollType {
  */
 export interface TelegramReplyKeyboardRemove {
     /**
-     * Requests clients to remove the custom keyboard (user will not be able to summon this keyboard; if you want to hide the keyboard from sight but keep it accessible, use *one\_time\_keyboard* in [ReplyKeyboardMarkup](https://core.telegram.org/bots/api#replykeyboardmarkup))
+     * Requests clients to remove the custom keyboard (the user will not be able to summon this keyboard; if you want to hide the keyboard from sight but keep it accessible, use *one\_time\_keyboard* in [ReplyKeyboardMarkup](https://core.telegram.org/bots/api#replykeyboardmarkup))
      */
     remove_keyboard: true
     /**
-     * *Optional*. Use this parameter if you want to remove the keyboard for specific users only. Targets: 1) users that are @mentioned in the *text* of the [Message](https://core.telegram.org/bots/api#message) object; 2) if the bot's message is a reply to a message in the same chat and forum topic, sender of the original message.  
+     * *Optional*. Use this parameter if you want to remove the keyboard for specific users only. Targets: 1) users that are @mentioned in the *text* of the [Message](https://core.telegram.org/bots/api#message) object; 2) if the bot's message is a reply to a message in the same chat and forum topic, sender of the original message.
      *
-     * *Example:* A user votes in a poll, bot returns confirmation message in reply to the vote and removes the keyboard for that user, while still showing the keyboard with poll options to users who haven't voted yet.
+     * *Example:* A user votes in a poll, and the bot returns a confirmation message in reply to the vote and removes the keyboard for that user, while still showing the keyboard with poll options to users who haven't voted yet.
      */
     selective?: boolean
 }
@@ -3926,7 +3938,7 @@ export interface TelegramInlineKeyboardButton {
      */
     switch_inline_query?: string
     /**
-     * *Optional*. If set, pressing the button will insert the bot's username and the specified inline query in the current chat's input field. May be empty, in which case only the bot's username will be inserted.  
+     * *Optional*. If set, pressing the button will insert the bot's username and the specified inline query in the current chat's input field. May be empty, in which case only the bot's username will be inserted.
      *
      * This offers a quick way for the user to open your bot in inline mode in the same chat - good for selecting something from multiple options. Not supported in channels and for messages sent in channel direct messages chats and on behalf of a business account.
      */
@@ -3940,13 +3952,13 @@ export interface TelegramInlineKeyboardButton {
      */
     copy_text?: TelegramCopyTextButton
     /**
-     * *Optional*. Description of the game that will be launched when the user presses the button.  
+     * *Optional*. Description of the game that will be launched when the user presses the button.
      *
      * **NOTE:** This type of button **must** always be the first button in the first row.
      */
     callback_game?: TelegramCallbackGame
     /**
-     * *Optional*. Specify *True*, to send a [Pay button](https://core.telegram.org/bots/api#payments). Substrings “![⭐](https://telegram.org/img/emoji/40/E2AD90.png)” and “XTR” in the buttons's text will be replaced with a Telegram Star icon.  
+     * *Optional*. Specify *True* to send a [Pay button](https://core.telegram.org/bots/api#payments). Substrings “![⭐](https://telegram.org/img/emoji/40/E2AD90.png)” and “XTR” in the button's text will be replaced with a Telegram Star icon.
      *
      * **NOTE:** This type of button **must** always be the first button in the first row and can only be used in invoice messages.
      */
@@ -3968,7 +3980,7 @@ export interface TelegramInlineKeyboardButton {
  */
 export interface TelegramLoginUrl {
     /**
-     * An HTTPS URL to be opened with user authorization data added to the query string when the button is pressed. If the user refuses to provide authorization data, the original URL without information about the user will be opened. The data added is the same as described in [Receiving authorization data](https://core.telegram.org/widgets/login#receiving-authorization-data).  
+     * An HTTPS URL to be opened with user authorization data added to the query string when the button is pressed. If the user refuses to provide authorization data, the original URL without information about the user will be opened. The data added is the same as described in [Receiving authorization data](https://core.telegram.org/widgets/login#receiving-authorization-data).
      *
      * **NOTE:** You **must** always check the hash of the received data to verify the authentication and the integrity of the data as described in [Checking authorization](https://core.telegram.org/widgets/login#checking-authorization).
      */
@@ -4061,7 +4073,7 @@ export interface TelegramCallbackQuery {
      */
     chat_instance: string
     /**
-     * *Optional*. Data associated with the callback button. Be aware that the message originated the query can contain no callback buttons with this data.
+     * *Optional*. Data associated with the callback button. Be aware that the message that originated the query can contain no callback buttons with this data.
      */
     data?: string
     /**
@@ -4165,7 +4177,11 @@ export interface TelegramWidgetQueryWallet {
 }
 
 export type TelegramWidgetQueryChatType =
-    "sender" | "private" | "group" | "supergroup" | "channel"
+    | "sender"
+    | "private"
+    | "group"
+    | "supergroup"
+    | "channel"
 
 /**
  * This object represents an incoming query from a widget in a message sent by the bot or via the bot. Use [answerWidgetQuery](https://core.telegram.org/bots/api#answerwidgetquery) to answer the query. Each user can send at most 5 queries per 5 seconds to the bot from all its widgets.
@@ -4244,7 +4260,7 @@ export interface TelegramSharedWidgetQuery {
 }
 
 /**
- * Upon receiving a message with this object, Telegram clients will display a reply interface to the user (act as if the user has selected the bot's message and tapped 'Reply'). This can be extremely useful if you want to create user-friendly step-by-step interfaces without having to sacrifice [privacy mode](https://core.telegram.org/bots/features#privacy-mode). Not supported in channels and for messages sent on behalf of a user account.
+ * Upon receiving a message with this object, Telegram clients will display a reply interface to the user (act as if the user has selected the bot's message and tapped 'Reply'). This can be extremely useful if you want to create user-friendly step-by-step interfaces without having to sacrifice [privacy mode](https://core.telegram.org/bots/features#privacy-mode). Not supported in channels and for messages sent on behalf of a business account.
  *
  * [Documentation](https://core.telegram.org/bots/api/#forcereply)
  */
@@ -4270,7 +4286,7 @@ export interface TelegramForceReply {
  */
 export interface TelegramCommunity {
     /**
-     * Unique identifier for this community. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier.
+     * Unique identifier for this community. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
      */
     id: number
     /**
@@ -4334,7 +4350,7 @@ export interface TelegramChatInviteLink {
      */
     name?: string
     /**
-     * *Optional*. Point in time (Unix timestamp) when the link will expire or has been expired
+     * *Optional*. Point in time (Unix timestamp) when the link will expire or has expired
      */
     expire_date?: number
     /**
@@ -4782,7 +4798,7 @@ export interface TelegramChatJoinRequest {
      */
     from: TelegramUser
     /**
-     * Identifier of a private chat with the user who sent the join request. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier. The bot can use this identifier for 5 minutes to send messages until the join request is processed, assuming no other administrator contacted the user.
+     * Identifier of a private chat with the user who sent the join request. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier. The bot can use this identifier for 5 minutes to send messages until the join request is processed, assuming no other administrator contacted the user.
      */
     user_chat_id: number
     /**
@@ -4964,13 +4980,13 @@ export interface TelegramBusinessOpeningHours {
 }
 
 /**
- * This object describes the rating of a user based on their Telegram Star spendings.
+ * This object describes the rating of a user based on their Telegram Star spending.
  *
  * [Documentation](https://core.telegram.org/bots/api/#userrating)
  */
 export interface TelegramUserRating {
     /**
-     * Current level of the user, indicating their reliability when purchasing digital goods and services. A higher level suggests a more trustworthy customer; a negative level is likely reason for concern.
+     * Current level of the user, indicating their reliability when purchasing digital goods and services. A higher level suggests a more trustworthy customer; a negative level is likely a reason for concern.
      */
     level: number
     /**
@@ -5120,7 +5136,8 @@ export interface TelegramTonWalletCard {
  * [Documentation](https://core.telegram.org/bots/api/#emojitype)
  */
 export type TelegramEmojiType =
-    TelegramEmojiTypeEmoji | TelegramEmojiTypeCustomEmoji
+    | TelegramEmojiTypeEmoji
+    | TelegramEmojiTypeCustomEmoji
 
 /**
  * A regular emoji.
@@ -5163,7 +5180,8 @@ export interface TelegramEmojiTypeCustomEmoji {
  * [Documentation](https://core.telegram.org/bots/api/#chatsharetheme)
  */
 export type TelegramChatShareTheme =
-    TelegramChatShareThemeEmoji | TelegramChatShareThemeUniqueGift
+    | TelegramChatShareThemeEmoji
+    | TelegramChatShareThemeUniqueGift
 
 /**
  * The theme with emoji placed on a background.
@@ -5318,7 +5336,7 @@ export interface TelegramStoryAreaTypeSuggestedReaction {
      */
     is_dark?: boolean
     /**
-     * *Optional*. Pass *True* if reaction area corner is flipped
+     * *Optional*. Pass *True* if the reaction area corner is flipped
      */
     is_flipped?: boolean
 }
@@ -5350,7 +5368,7 @@ export interface TelegramStoryAreaTypeWeather {
      */
     type: "weather"
     /**
-     * Temperature, in degree Celsius
+     * Temperature, in degrees Celsius
      */
     temperature: number
     /**
@@ -5729,7 +5747,7 @@ export interface TelegramGift {
 }
 
 /**
- * This object represent a list of gifts.
+ * This object represents a list of gifts.
  *
  * [Documentation](https://core.telegram.org/bots/api/#gifts)
  */
@@ -5741,7 +5759,10 @@ export interface TelegramGifts {
 }
 
 export type TelegramUniqueGiftModelRarity =
-    "uncommon" | "rare" | "epic" | "legendary"
+    | "uncommon"
+    | "rare"
+    | "epic"
+    | "legendary"
 
 /**
  * This object describes the model of a unique gift.
@@ -5782,7 +5803,7 @@ export interface TelegramUniqueGiftSymbol {
      */
     sticker: TelegramSticker
     /**
-     * The number of unique gifts that receive this model for every 1000 gifts upgraded
+     * The number of unique gifts that receive this symbol for every 1000 gifts upgraded
      */
     rarity_per_mille: number
 }
@@ -5898,7 +5919,7 @@ export interface TelegramUniqueGift {
      */
     backdrop: TelegramUniqueGiftBackdrop
     /**
-     * *Optional*. *True*, if the original regular gift was exclusively purchaseable by Telegram Premium subscribers
+     * *Optional*. *True*, if the original regular gift was exclusively purchasable by Telegram Premium subscribers
      */
     is_premium?: true
     /**
@@ -5968,7 +5989,11 @@ export interface TelegramGiftInfo {
 }
 
 export type TelegramUniqueGiftInfoOrigin =
-    "upgrade" | "transfer" | "resale" | "gifted_upgrade" | "offer"
+    | "upgrade"
+    | "transfer"
+    | "resale"
+    | "gifted_upgrade"
+    | "offer"
 export type TelegramUniqueGiftInfoLastResaleCurrency = "XTR" | "TON"
 
 /**
@@ -6028,7 +6053,8 @@ export interface TelegramUniqueGiftInfo {
  * [Documentation](https://core.telegram.org/bots/api/#ownedgift)
  */
 export type TelegramOwnedGift =
-    TelegramOwnedGiftRegular | TelegramOwnedGiftUnique
+    | TelegramOwnedGiftRegular
+    | TelegramOwnedGiftUnique
 
 /**
  * Describes a regular gift owned by a user or a chat.
@@ -6499,7 +6525,7 @@ export interface TelegramChatBoostSourceGiftCode {
      */
     source: "gift_code"
     /**
-     * User for which the gift code was created
+     * User for whom the gift code was created
      */
     user: TelegramUser
 }
@@ -6711,7 +6737,7 @@ export interface TelegramBusinessConnection {
      */
     user: TelegramUser
     /**
-     * Identifier of a private chat with the user who created the business connection. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier.
+     * Identifier of a private chat with the user who created the business connection. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
      */
     user_chat_id: number
     /**
@@ -6807,7 +6833,7 @@ export interface TelegramPreparedKeyboardButton {
  */
 export interface TelegramResponseParameters {
     /**
-     * *Optional*. The group has been migrated to a supergroup with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier.
+     * *Optional*. The group has been migrated to a supergroup with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
      */
     migrate_to_chat_id?: number
     /**
@@ -6851,7 +6877,7 @@ export interface TelegramInputMediaAnimation {
      */
     media: TelegramInputFile | string
     /**
-     * *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file\_attach\_name>” if the thumbnail was uploaded using multipart/form-data under <file\_attach\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)
+     * *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file\_attach\_name>” if the thumbnail was uploaded using multipart/form-data under <file\_attach\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)
      */
     thumbnail?: TelegramInputFile | string
     /**
@@ -6903,7 +6929,7 @@ export interface TelegramInputMediaAudio {
      */
     media: TelegramInputFile | string
     /**
-     * *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file\_attach\_name>” if the thumbnail was uploaded using multipart/form-data under <file\_attach\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)
+     * *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file\_attach\_name>” if the thumbnail was uploaded using multipart/form-data under <file\_attach\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)
      */
     thumbnail?: TelegramInputFile | string
     /**
@@ -6947,7 +6973,7 @@ export interface TelegramInputMediaDocument {
      */
     media: TelegramInputFile | string
     /**
-     * *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file\_attach\_name>” if the thumbnail was uploaded using multipart/form-data under <file\_attach\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)
+     * *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file\_attach\_name>” if the thumbnail was uploaded using multipart/form-data under <file\_attach\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)
      */
     thumbnail?: TelegramInputFile | string
     /**
@@ -7163,7 +7189,7 @@ export interface TelegramInputMediaVideo {
      */
     media: TelegramInputFile | string
     /**
-     * *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file\_attach\_name>” if the thumbnail was uploaded using multipart/form-data under <file\_attach\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)
+     * *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file\_attach\_name>” if the thumbnail was uploaded using multipart/form-data under <file\_attach\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)
      */
     thumbnail?: TelegramInputFile | string
     /**
@@ -7223,7 +7249,7 @@ export interface TelegramInputMediaVoiceNote {
      */
     type: "voice_note"
     /**
-     * File to send. Pass a file\_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "attach://<file\_attach\_name>" to upload a new one using multipart/form-data under <file\_attach\_name> name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)
+     * File to send. Pass a file\_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file\_attach\_name>” to upload a new one using multipart/form-data under <file\_attach\_name> name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)
      */
     media: TelegramInputFile | string
     /**
@@ -7316,7 +7342,7 @@ export interface TelegramInputPaidMediaVideo {
      */
     media: TelegramInputFile | string
     /**
-     * *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file\_attach\_name>” if the thumbnail was uploaded using multipart/form-data under <file\_attach\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)
+     * *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file\_attach\_name>” if the thumbnail was uploaded using multipart/form-data under <file\_attach\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)
      */
     thumbnail?: TelegramInputFile | string
     /**
@@ -7354,7 +7380,8 @@ export interface TelegramInputPaidMediaVideo {
  * [Documentation](https://core.telegram.org/bots/api/#inputprofilephoto)
  */
 export type TelegramInputProfilePhoto =
-    TelegramInputProfilePhotoStatic | TelegramInputProfilePhotoAnimated
+    | TelegramInputProfilePhotoStatic
+    | TelegramInputProfilePhotoAnimated
 
 /**
  * A static profile photo in the .JPG format.
@@ -7401,7 +7428,8 @@ export interface TelegramInputProfilePhotoAnimated {
  * [Documentation](https://core.telegram.org/bots/api/#inputstorycontent)
  */
 export type TelegramInputStoryContent =
-    TelegramInputStoryContentPhoto | TelegramInputStoryContentVideo
+    | TelegramInputStoryContentPhoto
+    | TelegramInputStoryContentVideo
 
 /**
  * Describes a photo to post as a story.
@@ -7560,7 +7588,7 @@ export interface TelegramMaskPosition {
      */
     point: TelegramMaskPositionPoint
     /**
-     * Shift by X-axis measured in widths of the mask scaled to the face size, from left to right. For example, choosing -1.0 will place mask just to the left of the default mask position.
+     * Shift by X-axis measured in widths of the mask scaled to the face size, from left to right. For example, choosing -1.0 will place the mask just to the left of the default mask position.
      */
     x_shift: number
     /**
@@ -7598,7 +7626,7 @@ export interface TelegramInputSticker {
      */
     mask_position?: TelegramMaskPosition
     /**
-     * *Optional*. List of 0-20 search keywords for the sticker with total length of up to 64 characters. For “regular” and “custom\_emoji” stickers only.
+     * *Optional*. List of 0-20 search keywords for the sticker with a total length of up to 64 characters. For “regular” and “custom\_emoji” stickers only.
      */
     keywords?: string[]
 }
@@ -7630,11 +7658,11 @@ export interface TelegramInputRichMessage {
      */
     blocks?: TelegramInputRichBlock[]
     /**
-     * *Optional*. Content of the rich message to send described using HTML formatting. See [rich message formatting options](https://core.telegram.org/bots/api#rich-message-formatting-options) for more details. Use *media* field to specify the media used in the message.
+     * *Optional*. Content of the rich message to send described using HTML formatting. See [rich message formatting options](https://core.telegram.org/bots/api#rich-message-formatting-options) for more details. Use the *media* field to specify the media used in the message.
      */
     html?: string
     /**
-     * *Optional*. Content of the rich message to send described using Markdown formatting. See [rich message formatting options](https://core.telegram.org/bots/api#rich-message-formatting-options) for more details. Use *media* field to specify the media used in the message.
+     * *Optional*. Content of the rich message to send described using Markdown formatting. See [rich message formatting options](https://core.telegram.org/bots/api#rich-message-formatting-options) for more details. Use the *media* field to specify the media used in the message.
      */
     markdown?: string
     /**
@@ -7674,7 +7702,10 @@ export interface TelegramInputRichMessageMedia {
 }
 
 export type TelegramRichMessageButtonStyle =
-    "danger" | "success" | "primary" | "link"
+    | "danger"
+    | "success"
+    | "primary"
+    | "link"
 
 /**
  * This object represents a button in a [RichMessage](https://core.telegram.org/bots/api#richmessage). Exactly one of the fields other than *text* and *style* must be used to specify the type of the button.
@@ -7731,6 +7762,8 @@ export interface TelegramRichMessageButton {
 /**
  * This object represents a rich formatted text. Currently, it can be either a String for plain text, an Array of [RichText](https://core.telegram.org/bots/api#richtext), or any of the following types:
  *
+ * *   String
+ * *   [Array of RichText](https://core.telegram.org/bots/api#richtext)
  * *   [RichTextBold](https://core.telegram.org/bots/api#richtextbold)
  * *   [RichTextItalic](https://core.telegram.org/bots/api#richtextitalic)
  * *   [RichTextUnderline](https://core.telegram.org/bots/api#richtextunderline)
@@ -7762,6 +7795,8 @@ export interface TelegramRichMessageButton {
  * [Documentation](https://core.telegram.org/bots/api/#richtext)
  */
 export type TelegramRichText =
+    | string
+    | TelegramRichText[]
     | TelegramRichTextBold
     | TelegramRichTextItalic
     | TelegramRichTextUnderline
@@ -8241,7 +8276,7 @@ export interface TelegramRichTextAnchorLink {
      */
     text: TelegramRichText
     /**
-     * The name of the anchor. If the name is empty, then the link brings back to the top of the message.
+     * The name of the anchor. If the name is empty, then the link brings the user back to the top of the message.
      */
     anchor_name: string
 }
@@ -8580,7 +8615,7 @@ export interface TelegramRichBlockBlockQuotation {
 }
 
 /**
- * A block quotation, corresponding to the HTML tag `<blockquote>` with custom attribute `"expandable"`.
+ * A block quotation, corresponding to the HTML tag `<blockquote>` with the custom attribute `"expandable"`.
  *
  * [Documentation](https://core.telegram.org/bots/api/#richblockexpandableblockquotation)
  */
@@ -8902,7 +8937,7 @@ export interface TelegramRichBlockVoiceNote {
 }
 
 /**
- * A block with a “Thinking…” placeholder, corresponding to the custom HTML tag `<tg-thinking>`. The block may be used only in [sendRichMessageDraft](https://core.telegram.org/bots/api#sendrichmessagedraft), therefore it can't be received in messages. See [https://t.me/addemoji/AIActions](https://t.me/addemoji/AIActions) for examples of custom emoji that are recommended for usage in the block.
+ * A block with a “Thinking…” placeholder, corresponding to the custom HTML tag `<tg-thinking>`. The block may be used only in [sendRichMessageDraft](https://core.telegram.org/bots/api#sendrichmessagedraft); therefore, it can't be received in messages. See [https://t.me/addemoji/AIActions](https://t.me/addemoji/AIActions) for examples of custom emoji that are recommended for usage in the block.
  *
  * [Documentation](https://core.telegram.org/bots/api/#richblockthinking)
  */
@@ -9156,7 +9191,7 @@ export interface TelegramInputRichBlockBlockQuotation {
 }
 
 /**
- * A block quotation, corresponding to the HTML tag `<blockquote>` with custom attribute `"expandable"`.
+ * A block quotation, corresponding to the HTML tag `<blockquote>` with the custom attribute `"expandable"`.
  *
  * [Documentation](https://core.telegram.org/bots/api/#inputrichblockexpandableblockquotation)
  */
@@ -9466,7 +9501,7 @@ export interface TelegramInputRichBlockVoiceNote {
 }
 
 /**
- * A block with a “Thinking…” placeholder, corresponding to the custom HTML tag `<tg-thinking>`. The block may be used only in [sendRichMessageDraft](https://core.telegram.org/bots/api#sendrichmessagedraft), therefore it can't be received in messages. See [https://t.me/addemoji/AIActions](https://t.me/addemoji/AIActions) for examples of custom emoji that are recommended for usage in the block.
+ * A block with a “Thinking…” placeholder, corresponding to the custom HTML tag `<tg-thinking>`. The block may be used only in [sendRichMessageDraft](https://core.telegram.org/bots/api#sendrichmessagedraft); therefore, it can't be received in messages. See [https://t.me/addemoji/AIActions](https://t.me/addemoji/AIActions) for examples of custom emoji that are recommended for usage in the block.
  *
  * [Documentation](https://core.telegram.org/bots/api/#inputrichblockthinking)
  */
@@ -9482,7 +9517,11 @@ export interface TelegramInputRichBlockThinking {
 }
 
 export type TelegramInlineQueryChatType =
-    "sender" | "private" | "group" | "supergroup" | "channel"
+    | "sender"
+    | "private"
+    | "group"
+    | "supergroup"
+    | "channel"
 
 /**
  * This object represents an incoming inline query. When the user sends an empty query, your bot could return some default or trending results.
@@ -9507,7 +9546,7 @@ export interface TelegramInlineQuery {
      */
     offset: string
     /**
-     * *Optional*. Type of the chat from which the inline query was sent. Can be either “sender” for a private chat with the inline query sender, “private”, “group”, “supergroup”, or “channel”. The chat type should be always known for requests sent from official clients and most third-party clients, unless the request was sent from a secret chat.
+     * *Optional*. Type of the chat from which the inline query was sent. Can be either “sender” for a private chat with the inline query sender, “private”, “group”, “supergroup”, or “channel”. The chat type should always be known for requests sent from official clients and most third-party clients, unless the request was sent from a secret chat.
      */
     chat_type?: TelegramInlineQueryChatType
     /**
@@ -9531,7 +9570,7 @@ export interface TelegramInlineQueryResultsButton {
      */
     web_app?: TelegramWebAppInfo
     /**
-     * *Optional*. [Deep-linking](https://core.telegram.org/bots/features#deep-linking) parameter for the /start message sent to the bot when a user presses the button. 1-64 characters, only `A-Z`, `a-z`, `0-9`, `_` and `-` are allowed.  
+     * *Optional*. [Deep-linking](https://core.telegram.org/bots/features#deep-linking) parameter for the /start message sent to the bot when a user presses the button. 1-64 characters, only `A-Z`, `a-z`, `0-9`, `_` and `-` are allowed.
      *
      * *Example:* An inline bot that sends YouTube videos can ask the user to connect the bot to their YouTube account to adapt search results accordingly. To do this, it displays a 'Connect your YouTube account' button above the results, or even before showing any. The user presses the button, switches to a private chat with the bot and, in doing so, passes a start parameter that instructs the bot to return an OAuth link. Once done, the bot can offer a [*switch\_inline*](https://core.telegram.org/bots/api#inlinekeyboardmarkup) button so that the user can easily return to the chat where they wanted to use the bot's inline capabilities.
      */
@@ -9637,7 +9676,7 @@ export interface TelegramInlineQueryResultArticle {
 }
 
 /**
- * Represents a link to a photo. By default, this photo will be sent by the user with optional caption. Alternatively, you can use *input\_message\_content* to send a message with the specified content instead of the photo.
+ * Represents a link to a photo. By default, this photo will be sent by the user with an optional caption. Alternatively, you can use *input\_message\_content* to send a message with the specified content instead of the photo.
  *
  * [Documentation](https://core.telegram.org/bots/api/#inlinequeryresultphoto)
  */
@@ -9703,10 +9742,12 @@ export interface TelegramInlineQueryResultPhoto {
 }
 
 export type TelegramInlineQueryResultGifThumbnailMimeType =
-    "image/jpeg" | "image/gif" | "video/mp4"
+    | "image/jpeg"
+    | "image/gif"
+    | "video/mp4"
 
 /**
- * Represents a link to an animated GIF file. By default, this animated GIF file will be sent by the user with optional caption. Alternatively, you can use *input\_message\_content* to send a message with the specified content instead of the animation.
+ * Represents a link to an animated GIF file. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use *input\_message\_content* to send a message with the specified content instead of the animation.
  *
  * [Documentation](https://core.telegram.org/bots/api/#inlinequeryresultgif)
  */
@@ -9776,10 +9817,12 @@ export interface TelegramInlineQueryResultGif {
 }
 
 export type TelegramInlineQueryResultMpeg4GifThumbnailMimeType =
-    "image/jpeg" | "image/gif" | "video/mp4"
+    | "image/jpeg"
+    | "image/gif"
+    | "video/mp4"
 
 /**
- * Represents a link to a video animation (H.264/MPEG-4 AVC video without sound). By default, this animated MPEG-4 file will be sent by the user with optional caption. Alternatively, you can use *input\_message\_content* to send a message with the specified content instead of the animation.
+ * Represents a link to a video animation (H.264/MPEG-4 AVC video without sound). By default, this animated MPEG-4 file will be sent by the user with an optional caption. Alternatively, you can use *input\_message\_content* to send a message with the specified content instead of the animation.
  *
  * [Documentation](https://core.telegram.org/bots/api/#inlinequeryresultmpeg4gif)
  */
@@ -9921,7 +9964,7 @@ export interface TelegramInlineQueryResultVideo {
         | TelegramInlineKeyboardMarkup
         | { toJSON(): TelegramInlineKeyboardMarkup }
     /**
-     * *Optional*. Content of the message to be sent instead of the video. This field is **required** if InlineQueryResultVideo is used to send an HTML-page as a result (e.g., a YouTube video).
+     * *Optional*. Content of the message to be sent instead of the video. This field is **required** if InlineQueryResultVideo is used to send an HTML page as a result (e.g., a YouTube video).
      */
     input_message_content?: TelegramInputMessageContent
 }
@@ -9981,7 +10024,7 @@ export interface TelegramInlineQueryResultAudio {
 }
 
 /**
- * Represents a link to a voice recording in an .OGG container encoded with OPUS. By default, this voice recording will be sent by the user. Alternatively, you can use *input\_message\_content* to send a message with the specified content instead of the the voice message.
+ * Represents a link to a voice recording in an .OGG container encoded with OPUS. By default, this voice recording will be sent by the user. Alternatively, you can use *input\_message\_content* to send a message with the specified content instead of the voice message.
  *
  * [Documentation](https://core.telegram.org/bots/api/#inlinequeryresultvoice)
  */
@@ -10031,7 +10074,8 @@ export interface TelegramInlineQueryResultVoice {
 }
 
 export type TelegramInlineQueryResultDocumentMimeType =
-    "application/pdf" | "application/zip"
+    | "application/pdf"
+    | "application/zip"
 
 /**
  * Represents a link to a file. By default, this file will be sent by the user with an optional caption. Alternatively, you can use *input\_message\_content* to send a message with the specified content instead of the file. Currently, only **.PDF** and **.ZIP** files can be sent using this method.
@@ -10370,7 +10414,7 @@ export interface TelegramInlineQueryResultCachedPhoto {
 }
 
 /**
- * Represents a link to an animated GIF file stored on the Telegram servers. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use *input\_message\_content* to send a message with specified content instead of the animation.
+ * Represents a link to an animated GIF file stored on the Telegram servers. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use *input\_message\_content* to send a message with the specified content instead of the animation.
  *
  * [Documentation](https://core.telegram.org/bots/api/#inlinequeryresultcachedgif)
  */
@@ -10862,7 +10906,7 @@ export interface TelegramInputInvoiceMessageContent {
      */
     description: string
     /**
-     * Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user, use it for your internal processes.
+     * Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes.
      */
     payload: string
     /**
@@ -10878,11 +10922,11 @@ export interface TelegramInputInvoiceMessageContent {
      */
     prices: TelegramLabeledPrice[]
     /**
-     * *Optional*. The maximum accepted amount for tips in the *smallest units* of the currency (integer, **not** float/double). For example, for a maximum tip of `US$ 1.45` pass `max_tip_amount = 145`. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json), it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in [Telegram Stars](https://t.me/BotNews/90).
+     * *Optional*. The maximum accepted amount for tips in the *smallest units* of the currency (integer, **not** float/double). For example, for a maximum tip of `US$ 1.45` pass `max_tip_amount = 145`. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json); it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in [Telegram Stars](https://t.me/BotNews/90).
      */
     max_tip_amount?: number
     /**
-     * *Optional*. A JSON-serialized Array of suggested amounts of tip in the *smallest units* of the currency (integer, **not** float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increased order and must not exceed *max\_tip\_amount*.
+     * *Optional*. A JSON-serialized Array of suggested amounts of tips in the *smallest units* of the currency (integer, **not** float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed *max\_tip\_amount*.
      */
     suggested_tip_amounts?: number[]
     /**
@@ -11038,7 +11082,7 @@ export interface TelegramChosenInlineResult {
      */
     location?: TelegramLocation
     /**
-     * *Optional*. Identifier of the sent inline message. Available only if there is an [inline keyboard](https://core.telegram.org/bots/api#inlinekeyboardmarkup) attached to the message. Will be also received in [callback queries](https://core.telegram.org/bots/api#callbackquery) and can be used to [edit](https://core.telegram.org/bots/api#updating-messages) the message.
+     * *Optional*. Identifier of the sent inline message. Available only if there is an [inline keyboard](https://core.telegram.org/bots/api#inlinekeyboardmarkup) attached to the message. Will also be received in [callback queries](https://core.telegram.org/bots/api#callbackquery) and can be used to [edit](https://core.telegram.org/bots/api#updating-messages) the message.
      */
     inline_message_id?: string
     /**
@@ -11058,7 +11102,7 @@ export interface TelegramLabeledPrice {
      */
     label: string
     /**
-     * Price of the product in the *smallest units* of the [currency](https://core.telegram.org/bots/payments#supported-currencies) (integer, **not** float/double). For example, for a price of `US$ 1.45` pass `amount = 145`. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json), it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
+     * Price of the product in the *smallest units* of the [currency](https://core.telegram.org/bots/payments#supported-currencies) (integer, **not** float/double). For example, for a price of `US$ 1.45` pass `amount = 145`. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json); it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
      */
     amount: number
 }
@@ -11086,7 +11130,7 @@ export interface TelegramInvoice {
      */
     currency: TelegramCurrencies
     /**
-     * Total price in the *smallest units* of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45` pass `amount = 145`. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json), it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
+     * Total price in the *smallest units* of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45`, `total_amount = 145`. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json); it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
      */
     total_amount: number
 }
@@ -11178,7 +11222,7 @@ export interface TelegramSuccessfulPayment {
      */
     currency: TelegramCurrencies
     /**
-     * Total price in the *smallest units* of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45` pass `amount = 145`. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json), it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
+     * Total price in the *smallest units* of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45`, `total_amount = 145`. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json); it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
      */
     total_amount: number
     /**
@@ -11226,7 +11270,7 @@ export interface TelegramRefundedPayment {
      */
     currency: TelegramCurrencies
     /**
-     * Total refunded price in the *smallest units* of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45`, `total_amount = 145`. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json), it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
+     * Total refunded price in the *smallest units* of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45`, `total_amount = 145`. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json); it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
      */
     total_amount: number
     /**
@@ -11262,7 +11306,7 @@ export interface TelegramShippingQuery {
      */
     invoice_payload: string
     /**
-     * User specified shipping address
+     * User-specified shipping address
      */
     shipping_address: TelegramShippingAddress
 }
@@ -11286,7 +11330,7 @@ export interface TelegramPreCheckoutQuery {
      */
     currency: TelegramCurrencies
     /**
-     * Total price in the *smallest units* of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45` pass `amount = 145`. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json), it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
+     * Total price in the *smallest units* of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45`, `total_amount = 145`. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json); it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
      */
     total_amount: number
     /**
@@ -11629,7 +11673,7 @@ export interface TelegramStarTransactions {
  */
 export interface TelegramPassportData {
     /**
-     * Array with information about documents and other Telegram Passport elements that was shared with the bot
+     * Array with information shared with the bot about documents and other Telegram Passport elements
      */
     data: TelegramEncryptedPassportElement[]
     /**
@@ -11808,7 +11852,10 @@ export interface TelegramPassportElementErrorDataField {
 }
 
 export type TelegramPassportElementErrorFrontSideType =
-    "passport" | "driver_license" | "identity_card" | "internal_passport"
+    | "passport"
+    | "driver_license"
+    | "identity_card"
+    | "internal_passport"
 
 /**
  * Represents an issue with the front side of a document. The error is considered resolved when the file with the front side of the document changes.
@@ -11835,10 +11882,11 @@ export interface TelegramPassportElementErrorFrontSide {
 }
 
 export type TelegramPassportElementErrorReverseSideType =
-    "driver_license" | "identity_card"
+    | "driver_license"
+    | "identity_card"
 
 /**
- * Represents an issue with the reverse side of a document. The error is considered resolved when the file with reverse side of the document changes.
+ * Represents an issue with the reverse side of a document. The error is considered resolved when the file with the reverse side of the document changes.
  *
  * [Documentation](https://core.telegram.org/bots/api/#passportelementerrorreverseside)
  */
@@ -11862,7 +11910,10 @@ export interface TelegramPassportElementErrorReverseSide {
 }
 
 export type TelegramPassportElementErrorSelfieType =
-    "passport" | "driver_license" | "identity_card" | "internal_passport"
+    | "passport"
+    | "driver_license"
+    | "identity_card"
+    | "internal_passport"
 
 /**
  * Represents an issue with the selfie with a document. The error is considered resolved when the file with the selfie changes.
@@ -11997,7 +12048,7 @@ export type TelegramPassportElementErrorTranslationFilesType =
     | "temporary_registration"
 
 /**
- * Represents an issue with the translated version of a document. The error is considered resolved when a file with the document translation change.
+ * Represents an issue with the translated version of a document. The error is considered resolved when a file with the document translation changes.
  *
  * [Documentation](https://core.telegram.org/bots/api/#passportelementerrortranslationfiles)
  */
@@ -12045,7 +12096,7 @@ export interface TelegramPassportElementErrorUnspecified {
 }
 
 /**
- * This object represents a game. Use BotFather to create and edit games, their short names will act as unique identifiers.
+ * This object represents a game. Use BotFather to create and edit games; their short names will act as unique identifiers.
  *
  * [Documentation](https://core.telegram.org/bots/api/#game)
  */
